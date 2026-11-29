@@ -1,178 +1,44 @@
-
 <!doctype html>
-<html lang="en-IN">
+<html lang="hi">
 <head>
-  
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#111111">
-<meta name="apple-mobile-web-app-capable" content="yes">
-
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
- 
-
-  <title>PRAFUL MUSIC WEB | Gujarati & Hindi Songs</title>
-
-  <meta name="description" content="Welcome to PRAFUL MUSIC WEB. Discover Bollywood, Gujarati and Hindi songs, old classics and latest music online.">
-
-  <!-- Google AdSense Account Verification -->
-  <meta name="google-adsense-account" content="ca-pub-7946675914860033">
-
-  <!-- Google AdSense Script -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7946675914860033"
-    crossorigin="anonymous"></script>
-
-  <!-- Google Tag Manager -->
-  <script>
-  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-  f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-WDVD7X66');
-  </script>
-  <!-- End Google Tag Manager -->
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-
+  <meta name="theme-color" content="#100d25">
+  <title>PRAFUL BAMBHANIYA KI MUSIC WEB</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<!-- Google Tag Manager (noscript) -->
-<noscript>
-  <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WDVD7X66"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
-<!-- End Google Tag Manager (noscript) -->
-
-<header class="top">
-  <a class="brand" href="#">
-    <span class="logo">♫</span>
-    <span>PRAFUL BAMBHANIYA<small>KI MUSIC WEB</small></span>
-  </a>
-  <span class="public">● PUBLIC MUSIC</span>
-</header>
-
-<main class="wrap">
-
-  <section class="hero">
-    <div>
-      <span class="tag">BOLLYWOOD • OLD & NEW</span>
-      <h1>Your Music.<br><em>Your Mood.</em></h1>
-      <p>Discover Bollywood songs, evergreen classics and fresh releases — all in one colorful place.</p>
-      <a href="#discover" class="cta">Discover Songs <b>↓</b></a>
-    </div>
-
-    <div class="visual">
-      <div class="vinyl"><span>♫</span></div>
-      <i class="n n1">♪</i>
-      <i class="n n2">♫</i>
-      <div class="bubble">100K<br><small>LIBRARY GOAL</small></div>
-    </div>
-  </section>
-
-  <section class="tiles">
-    <button class="tile selected" data-query="Bollywood songs">
-      <span>✦</span><b>All Music</b><small>Popular Bollywood</small>
-    </button>
-
-    <button class="tile" data-query="Latest Bollywood songs 2026">
-      <span>⚡</span><b>New Songs</b><small>Latest releases</small>
-    </button>
-
-    <button class="tile" data-query="Evergreen old Hindi Bollywood songs">
-      <span>♥</span><b>Old Classics</b><small>Golden memories</small>
-    </button>
-
-    <button class="tile" data-query="Best Bollywood romantic songs">
-      <span>♡</span><b>Romantic</b><small>Love melodies</small>
-    </button>
-  </section>
-
-  <section id="discover" class="discover">
-
-    <div class="heading">
-      <div>
-        <span class="tag">FIND YOUR FAVORITE</span>
-        <h2>Discover Music</h2>
+  <header class="hero">
+    <p class="eyebrow">WELCOME TO</p>
+    <h1>PRAFUL BAMBHANIYA<br><span>KI MUSIC WEB</span></h1>
+    <p>Apne pasand ke gaane YouTube par search karein aur isi website par sunein.</p>
+  </header>
+  <main>
+    <section class="search-panel">
+      <form id="searchForm">
+        <input id="searchInput" type="search" placeholder="Song ya singer ka naam likhein..." required>
+        <button type="submit">SEARCH</button>
+      </form>
+      <div class="chips">
+        <button data-query="latest Bollywood songs 2026">New Bollywood</button>
+        <button data-query="old Hindi songs classics">Old Classics</button>
+        <button data-query="Kishore Kumar songs">Kishore Kumar</button>
+        <button data-query="Arijit Singh songs">Arijit Singh</button>
+        <button data-query="Lata Mangeshkar songs">Lata Mangeshkar</button>
       </div>
-      <span class="free">Free public access</span>
-    </div>
-
-    <form id="search-form" class="search">
-      <span>⌕</span>
-      <input id="query" placeholder="Search song, singer, movie…" value="Bollywood songs">
-      <button>Search</button>
-    </form>
-
-    <div class="chips">
-      <button data-query="Latest Bollywood songs 2026">New Bollywood</button>
-      <button data-query="Old Hindi film songs 1970s 1980s">Old Bollywood</button>
-      <button data-query="Kishore Kumar superhit songs">Kishore Kumar</button>
-      <button data-query="Arijit Singh hit songs">Arijit Singh</button>
-      <button data-query="Lata Mangeshkar evergreen songs">Lata Mangeshkar</button>
-    </div>
-
-    <div id="message" class="message">
-      Add your free YouTube Data API key in config.js to search songs here. Setup instructions are in README.txt.
-    </div>
-
-    <div id="results" class="results"></div>
-
-    <div class="more">
-      <button id="more" hidden>Load more songs</button>
-    </div>
-
-  </section>
-
-  <section class="mp3-note">
-    <div class="mp3-icon">♫</div>
-    <div>
-      <b>Licensed MP3 Music</b>
-      <p>MP3 playback is supported for authorized streaming catalogs. This free starter does not include copyrighted MP3 files or convert YouTube videos.</p>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <b>♫ PRAFUL BAMBHANIYA KI MUSIC WEB</b>
-  <p>Public music discovery website. YouTube videos play through the official embedded player. All rights belong to their respective owners.</p>
-</footer>
-
-<div class="playerbar" id="playerbar">
-  <div class="now">
-    <div class="tiny">♫</div>
-    <div>
-      <b id="playing-title">Choose a song</b>
-      <small id="playing-channel">Your music is waiting</small>
-    </div>
-  </div>
-  <span class="player-hint">Select a song above to play</span>
-</div>
-
-<script src="config.js"></script>
-<script src="app.js"></script>
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.error("Service worker registration failed:", error));
-  });
-}
-</script>
-<footer style="text-align:center;padding:25px;background:#111;color:white;position:relative;z-index:999;">
-  <b>♫ PRAFUL MUSIC</b>
-  <p>
-    <a href="./privacy.html" style="color:#ffffff;text-decoration:underline;">
-      Privacy Policy
-    </a>
-  </p>
-</footer>
+      <p id="status" role="status">Gaana search karne ke liye upar likhein.</p>
+    </section>
+    <section class="player-section">
+      <h2>NOW PLAYING</h2>
+      <div class="player-wrap"><div id="playerPlaceholder">Search result mein PLAY dabayein. Video yahan chalega.</div><iframe id="player" title="YouTube music player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    </section>
+    <section>
+      <h2>SEARCH RESULTS</h2>
+      <div id="results" class="results"></div>
+    </section>
+  </main>
+  <footer>© PRAFUL BAMBHANIYA KI MUSIC WEB</footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

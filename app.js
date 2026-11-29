@@ -9,7 +9,7 @@ function videoCard(v){
  return `<article class="video"><img src="${safe(thumb)}" alt=""><div class="video-info"><b>${safe(sn.title||"Bollywood song")}</b><small>${safe(sn.channelTitle||"YouTube")}</small><button data-video="${safe(id)}" data-title="${safe(sn.title||"Bollywood song")}" data-channel="${safe(sn.channelTitle||"YouTube")}">▶ Play here</button></div></article>`;
 }
 async function searchSongs(query,append=false){
- const key=window.YOUTUBE_API_KEY||"";
+ const key=window.YOUTUBE_API_KEY||"AIzaSyD6QmQVuW-icWrzgXvnjqOa3XrfgCoFO5E";
  if(!key||key.startsWith("PASTE_")){message("Setup needed: add a free YouTube Data API key in config.js. See README.txt for simple steps.");return}
  if(!query.trim())return;
  if(!append){nextPageToken="";$("results").innerHTML=""}

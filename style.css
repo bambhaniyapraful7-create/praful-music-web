@@ -1074,3 +1074,195 @@ footer span {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* =====================================
+   DISCOVER MUSIC - PREMIUM EFFECT
+===================================== */
+
+#discoverMusicSection {
+  position: relative;
+  margin: 25px 0;
+  padding: 22px;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 80, 160, .45);
+  background:
+    linear-gradient(135deg,
+      rgba(255, 40, 130, .13),
+      rgba(70, 20, 100, .25),
+      rgba(10, 20, 50, .45));
+  box-shadow:
+    0 0 18px rgba(255, 40, 140, .22),
+    inset 0 0 22px rgba(255, 255, 255, .035);
+  animation: discoverGlow 4s ease-in-out infinite;
+}
+
+#discoverMusicSection::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 60, 160, .35),
+    transparent,
+    rgba(80, 180, 255, .25),
+    transparent
+  );
+  background-size: 300% 300%;
+  animation: discoverBorder 7s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#discoverMusicSection > * {
+  position: relative;
+  z-index: 1;
+}
+
+#discoverMusicSection .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+#discoverMusicSection h2 {
+  color: #ff8bc5;
+  text-shadow:
+    0 0 8px rgba(255, 50, 150, .8),
+    0 0 22px rgba(255, 50, 150, .4);
+  letter-spacing: 1.5px;
+}
+
+#discoverMusicSection .eyebrow {
+  color: #dca5ff;
+  letter-spacing: 3px;
+}
+
+.discover-live {
+  color: #69ffb0;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 7px 12px;
+  border-radius: 30px;
+  background: rgba(40, 255, 140, .1);
+  box-shadow: 0 0 12px rgba(40, 255, 140, .25);
+  animation: livePulse 1.8s infinite;
+}
+
+.discover-results-title {
+  margin: 20px 0 14px;
+  color: #fff;
+  text-shadow: 0 0 12px rgba(255, 70, 160, .7);
+}
+
+#prafulSearchFilters {
+  margin: 14px 0;
+  padding: 10px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+
+#discoverMusicSection .video-card {
+  border: 1px solid rgba(255, 100, 180, .18);
+  background: rgba(15, 10, 28, .72);
+  backdrop-filter: blur(14px);
+  transition: transform .3s ease, box-shadow .3s ease,
+              border-color .3s ease;
+}
+
+#discoverMusicSection .video-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  border-color: #ff55ae;
+  box-shadow:
+    0 0 12px rgba(255, 50, 150, .35),
+    0 12px 28px rgba(0, 0, 0, .3);
+}
+
+#discoverMusicSection .card-buttons button,
+#extraMusicFeatures .feature-buttons button {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#discoverMusicSection .card-buttons button:hover,
+#extraMusicFeatures .feature-buttons button:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 0 15px rgba(255, 70, 170, .55);
+}
+
+/* QUEUE PREMIUM */
+
+#queueSection {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(80, 190, 255, .35);
+  background: linear-gradient(
+    135deg,
+    rgba(20, 100, 180, .13),
+    rgba(20, 20, 45, .45)
+  );
+  box-shadow: 0 0 18px rgba(40, 150, 255, .12);
+}
+
+#queueSection h3 {
+  color: #8bd5ff;
+  text-shadow: 0 0 12px rgba(50, 170, 255, .6);
+}
+
+#queueResults .queue-item {
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(100, 180, 255, .18);
+  backdrop-filter: blur(10px);
+  transition: .25s ease;
+}
+
+#queueResults .queue-item:hover {
+  transform: translateX(5px);
+  border-color: #54baff;
+  box-shadow: 0 0 14px rgba(60, 170, 255, .25);
+}
+
+@keyframes discoverGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 40, 140, .18);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(255, 40, 140, .38);
+  }
+}
+
+@keyframes discoverBorder {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .55; }
+}
+
+@media (max-width: 600px) {
+  #discoverMusicSection,
+  #queueSection {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  #discoverMusicSection h2 {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #discoverMusicSection,
+  #discoverMusicSection::before,
+  .discover-live {
+    animation: none;
+  }
+}

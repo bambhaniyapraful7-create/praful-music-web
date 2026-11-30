@@ -725,3 +725,62 @@ footer span {
   }
 }
 
+
+/* PRAFUL MUSIC - NEW FEATURE BUTTON DESIGN */
+
+#shareCurrentSong,
+#voiceSearchBtn,
+#installAppBtn,
+.share-song-btn,
+.voice-search-btn,
+.install-app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  margin: 7px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #16a34a, #059669);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(16,185,129,.22);
+  transition: all .25s ease;
+}
+
+#shareCurrentSong:hover,
+#voiceSearchBtn:hover,
+#installAppBtn:hover,
+.share-song-btn:hover,
+.voice-search-btn:hover,
+.install-app-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #22c55e, #10b981);
+  box-shadow: 0 9px 24px rgba(16,185,129,.35);
+}
+
+#shareCurrentSong:active,
+#voiceSearchBtn:active,
+#installAppBtn:active,
+.share-song-btn:active,
+.voice-search-btn:active,
+.install-app-btn:active {
+  transform: scale(.96);
+}
+
+@media(max-width:600px) {
+  #shareCurrentSong,
+  #voiceSearchBtn,
+  #installAppBtn,
+  .share-song-btn,
+  .voice-search-btn,
+  .install-app-btn {
+    width: 100%;
+    margin: 6px 0;
+    padding: 14px;
+  }
+}

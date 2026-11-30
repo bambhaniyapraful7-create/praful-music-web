@@ -1,7 +1,7 @@
 
 /* ==========================================
    PRAFUL BAMBHANIYA KI MUSIC WEB
-   UPGRADE 1 - SMART MUSIC SYSTEM
+   COMPLETE UPGRADE - SMART MUSIC SYSTEM
    Old Features + New Features
 ========================================== */
 
@@ -97,7 +97,9 @@
   }
 
   function getCurrentSong() {
-    return playbackQueue[currentIndex] || loadData(STORAGE.history)[0] || null;
+    return playbackQueue[currentIndex] ||
+      loadData(STORAGE.history)[0] ||
+      null;
   }
 
   function uniqueSongs(songs) {
@@ -145,14 +147,19 @@
             ytPlayer.loadVideoById(pendingVideoId);
           }
         },
+
         onStateChange: event => {
           if (event.data === YT.PlayerState.ENDED) {
             handleSongEnded();
           }
         },
+
         onError: () => {
           setStatus("Video play nahi ho saka. Agla gaana try karein.");
-          if (playbackQueue.length > 1) playNextSong();
+
+          if (playbackQueue.length > 1) {
+            playNextSong();
+          }
         }
       }
     });
@@ -196,6 +203,7 @@
     saveData(STORAGE.history, history.slice(0, 100));
 
     const log = loadData(STORAGE.playLog);
+
     log.push({
       videoId: song.videoId,
       title: song.title,
@@ -220,7 +228,9 @@
       now - item.playedAt < 7 * day
     );
 
-    const unique = new Set(log.map(item => item.videoId));
+    const unique = new Set(
+      log.map(item => item.videoId)
+    );
 
     return {
       today: today.length,
@@ -239,7 +249,10 @@
 
     if (queue?.length) {
       playbackQueue = [...queue];
-      currentIndex = Math.max(0, Math.min(index, queue.length - 1));
+      currentIndex = Math.max(
+        0,
+        Math.min(index, queue.length - 1)
+      );
     } else {
       playbackQueue = [song];
       currentIndex = 0;
@@ -274,6 +287,7 @@
     recordPlay(song);
     renderLibraries();
     renderQueue();
+
     setStatus("▶ " + song.title);
   }
 
@@ -284,7 +298,9 @@
       let next = currentIndex;
 
       while (next === currentIndex) {
-        next = Math.floor(Math.random() * playbackQueue.length);
+        next = Math.floor(
+          Math.random() * playbackQueue.length
+        );
       }
 
       currentIndex = next;
@@ -301,7 +317,11 @@
       }
     }
 
-    playSong(playbackQueue[currentIndex], playbackQueue, currentIndex);
+    playSong(
+      playbackQueue[currentIndex],
+      playbackQueue,
+      currentIndex
+    );
   }
 
   function playPreviousSong() {
@@ -313,7 +333,11 @@
       currentIndex = playbackQueue.length - 1;
     }
 
-    playSong(playbackQueue[currentIndex], playbackQueue, currentIndex);
+    playSong(
+      playbackQueue[currentIndex],
+      playbackQueue,
+      currentIndex
+    );
   }
 
   function handleSongEnded() {
@@ -339,12 +363,17 @@
   function addToQueue(song) {
     if (!song?.videoId) return;
 
-    if (playbackQueue.some(item => item.videoId === song.videoId)) {
+    if (
+      playbackQueue.some(item =>
+        item.videoId === song.videoId
+      )
+    ) {
       setStatus("Gaana queue mein pehle se hai.");
       return;
     }
 
     playbackQueue.push(song);
+
     renderQueue();
     setStatus("➕ Queue mein add ho gaya.");
   }
@@ -357,11 +386,15 @@
 
     playbackQueue.splice(index, 1);
 
-    if (index < currentIndex) currentIndex--;
+    if (index < currentIndex) {
+      currentIndex--;
+    }
 
     renderQueue();
     setStatus("Queue update ho gayi.");
   }
+
+  // QUEUE WITH YOUTUBE THUMBNAILS
 
   function renderQueue() {
     const box = $("queueResults");
@@ -378,9 +411,41 @@
       const row = document.createElement("div");
       row.className = "queue-item";
 
+      row.style.display = "flex";
+      row.style.alignItems = "center";
+      row.style.gap = "12px";
+      row.style.padding = "10px";
+      row.style.marginBottom = "10px";
+      row.style.borderRadius = "12px";
+      row.style.flexWrap = "wrap";
+
+      const image = document.createElement("img");
+
+      image.src = song.thumbnail ||
+        `https://i.ytimg.com/vi/${encodeURIComponent(song.videoId)}/mqdefault.jpg`;
+
+      image.alt = song.title || "Song Thumbnail";
+      image.loading = "lazy";
+
+      image.style.width = "120px";
+      image.style.height = "68px";
+      image.style.objectFit = "cover";
+      image.style.borderRadius = "10px";
+      image.style.flexShrink = "0";
+
+      image.onerror = () => {
+        image.src =
+          `https://i.ytimg.com/vi/${encodeURIComponent(song.videoId)}/default.jpg`;
+      };
+
       const name = document.createElement("span");
+
       name.textContent =
-        (index === currentIndex ? "▶ " : "") + song.title;
+        (index === currentIndex ? "▶ " : "") +
+        song.title;
+
+      name.style.flex = "1";
+      name.style.minWidth = "140px";
 
       const play = makeButton("▶", "Play", () => {
         playSong(song, playbackQueue, index);
@@ -390,7 +455,7 @@
         removeFromQueue(index);
       });
 
-      row.append(name, play, remove);
+      row.append(image, name, play, remove);
       box.appendChild(row);
     });
   }
@@ -402,14 +467,20 @@
   function addToPlaylist(song) {
     const playlist = loadData(STORAGE.playlist);
 
-    if (playlist.some(item => item.videoId === song.videoId)) {
+    if (
+      playlist.some(item =>
+        item.videoId === song.videoId
+      )
+    ) {
       setStatus("Gaana playlist mein pehle se hai.");
       return;
     }
 
     playlist.unshift(song);
+
     saveData(STORAGE.playlist, playlist);
     renderLibraries();
+
     setStatus("📂 Playlist mein add ho gaya.");
   }
 
@@ -424,6 +495,7 @@
       favorites = favorites.filter(item =>
         item.videoId !== song.videoId
       );
+
       setStatus("♡ Favorite se hata diya.");
     } else {
       favorites.unshift(song);
@@ -431,6 +503,7 @@
     }
 
     saveData(STORAGE.favorites, favorites);
+
     renderLibraries();
     renderSearchResults(currentResults);
   }
@@ -441,6 +514,7 @@
     );
 
     saveData(storageKey, updated);
+
     renderLibraries();
     renderSearchResults(currentResults);
   }
@@ -451,11 +525,14 @@
 
   function makeButton(symbol, title, action) {
     const button = document.createElement("button");
+
     button.type = "button";
     button.textContent = symbol;
     button.title = title;
     button.setAttribute("aria-label", title);
+
     button.addEventListener("click", action);
+
     return button;
   }
 
@@ -468,7 +545,10 @@
     card.className = "video-card";
 
     const image = document.createElement("img");
-    image.src = song.thumbnail || "";
+
+    image.src = song.thumbnail ||
+      `https://i.ytimg.com/vi/${encodeURIComponent(song.videoId)}/mqdefault.jpg`;
+
     image.alt = song.title || "Song";
     image.loading = "lazy";
 
@@ -484,28 +564,36 @@
     const buttons = document.createElement("div");
     buttons.className = "card-buttons";
 
-    buttons.appendChild(makeButton("▶", "Play", () => {
-      playSong(song, queue || [song], index);
-    }));
+    buttons.appendChild(
+      makeButton("▶", "Play", () => {
+        playSong(song, queue || [song], index);
+      })
+    );
 
-    buttons.appendChild(makeButton("⏭", "Add to queue", () => {
-      addToQueue(song);
-    }));
+    buttons.appendChild(
+      makeButton("⏭", "Add to queue", () => {
+        addToQueue(song);
+      })
+    );
 
     if (type === "search") {
-      buttons.appendChild(makeButton("📂", "Add to playlist", () => {
-        addToPlaylist(song);
-      }));
+      buttons.appendChild(
+        makeButton("📂", "Add to playlist", () => {
+          addToPlaylist(song);
+        })
+      );
 
       const saved = loadData(STORAGE.favorites).some(item =>
         item.videoId === song.videoId
       );
 
-      buttons.appendChild(makeButton(
-        saved ? "♥" : "♡",
-        "Favorite",
-        () => toggleFavorite(song)
-      ));
+      buttons.appendChild(
+        makeButton(
+          saved ? "♥" : "♡",
+          "Favorite",
+          () => toggleFavorite(song)
+        )
+      );
     }
 
     if (type === "playlist" || type === "favorites") {
@@ -513,14 +601,18 @@
         ? STORAGE.playlist
         : STORAGE.favorites;
 
-      buttons.appendChild(makeButton("🗑", "Remove", () => {
-        removeSong(storageKey, song.videoId);
-      }));
+      buttons.appendChild(
+        makeButton("🗑", "Remove", () => {
+          removeSong(storageKey, song.videoId);
+        })
+      );
     }
 
-    buttons.appendChild(makeButton("🔗", "Share", () => {
-      shareSong(song);
-    }));
+    buttons.appendChild(
+      makeButton("🔗", "Share", () => {
+        shareSong(song);
+      })
+    );
 
     info.append(heading, channel, buttons);
     card.append(image, info);
@@ -537,7 +629,9 @@
     }
 
     songs.forEach((song, index) => {
-      results.appendChild(createCard(song, "search", songs, index));
+      results.appendChild(
+        createCard(song, "search", songs, index)
+      );
     });
   }
 
@@ -548,14 +642,18 @@
 
     if (!songs.length) {
       const empty = document.createElement("p");
+
       empty.className = "empty-library";
       empty.textContent = message;
+
       container.appendChild(empty);
       return;
     }
 
     songs.forEach((song, index) => {
-      container.appendChild(createCard(song, type, songs, index));
+      container.appendChild(
+        createCard(song, type, songs, index)
+      );
     });
   }
 
@@ -575,11 +673,18 @@
     }
 
     counts.forEach((item, index) => {
-      const card = createCard(item.song, "history", [item.song], 0);
+      const card = createCard(
+        item.song,
+        "history",
+        [item.song],
+        0
+      );
 
       const rank = document.createElement("p");
+
       rank.className = "eyebrow";
-      rank.textContent = `#${index + 1} • ${item.count} plays`;
+      rank.textContent =
+        `#${index + 1} • ${item.count} plays`;
 
       card.prepend(rank);
       container.appendChild(card);
@@ -668,7 +773,9 @@
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error?.message || "Search failed");
+        throw new Error(
+          data.error?.message || "Search failed"
+        );
       }
 
       const videoIds = (data.items || [])
@@ -696,7 +803,10 @@
       const detailsData = await detailsResponse.json();
 
       if (!detailsResponse.ok) {
-        throw new Error(detailsData.error?.message || "Duration check failed");
+        throw new Error(
+          detailsData.error?.message ||
+          "Duration check failed"
+        );
       }
 
       const durationMap = new Map(
@@ -722,6 +832,7 @@
         }));
 
       applySearchFilter();
+
       setStatus(
         currentResults.length
           ? `${currentResults.length} gaane mile.`
@@ -746,7 +857,9 @@
         loadData(STORAGE.favorites).map(song => song.videoId)
       );
 
-      songs = songs.filter(song => ids.has(song.videoId));
+      songs = songs.filter(song =>
+        ids.has(song.videoId)
+      );
     }
 
     if (searchFilter === "new") {
@@ -794,14 +907,18 @@
     ]);
 
     if (!combined.length) {
-      setStatus("Recommendations ke liye pehle gaane play karein.");
+      setStatus(
+        "Recommendations ke liye pehle gaane play karein."
+      );
       return;
     }
 
     const current = getCurrentSong();
 
     const recommended = combined
-      .filter(song => song.videoId !== current?.videoId)
+      .filter(song =>
+        song.videoId !== current?.videoId
+      )
       .slice(0, 20);
 
     const box = $("smartPlaylistResults");
@@ -813,7 +930,9 @@
       "Recommendations nahi mile."
     );
 
-    setStatus(`✨ ${recommended.length} recommendations ready.`);
+    setStatus(
+      `✨ ${recommended.length} recommendations ready.`
+    );
   }
 
   // ==========================================
@@ -837,11 +956,14 @@
 
     lines.forEach(([label, value]) => {
       const item = document.createElement("p");
+
       item.textContent = `${label}: ${value}`;
       box.appendChild(item);
     });
 
-    setStatus("📊 Listening statistics update ho gayi.");
+    setStatus(
+      "📊 Listening statistics update ho gayi."
+    );
   }
 
   // ==========================================
@@ -881,6 +1003,7 @@
     link.remove();
 
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+
     setStatus("💾 Backup download ho gaya.");
   }
 
@@ -893,7 +1016,10 @@
       try {
         const backup = JSON.parse(reader.result);
 
-        if (!backup.data || typeof backup.data !== "object") {
+        if (
+          !backup.data ||
+          typeof backup.data !== "object"
+        ) {
           throw new Error("Invalid backup");
         }
 
@@ -904,10 +1030,12 @@
         if (!approved) return;
 
         Object.values(STORAGE).forEach(storageKey => {
-          if (Object.prototype.hasOwnProperty.call(
-            backup.data,
-            storageKey
-          )) {
+          if (
+            Object.prototype.hasOwnProperty.call(
+              backup.data,
+              storageKey
+            )
+          ) {
             localStorage.setItem(
               storageKey,
               JSON.stringify(backup.data[storageKey])
@@ -944,18 +1072,24 @@
     select.replaceChildren();
 
     const first = document.createElement("option");
+
     first.value = "";
     first.textContent = "📂 Select Playlist";
+
     select.appendChild(first);
 
     Object.keys(playlists).forEach(name => {
       const option = document.createElement("option");
+
       option.value = name;
       option.textContent = name;
+
       select.appendChild(option);
     });
 
-    if (playlists[oldValue]) select.value = oldValue;
+    if (playlists[oldValue]) {
+      select.value = oldValue;
+    }
 
     renderSelectedPlaylist();
   }
@@ -966,7 +1100,8 @@
 
     if (!select || !box) return;
 
-    const songs = getNamedPlaylists()[select.value] || [];
+    const songs =
+      getNamedPlaylists()[select.value] || [];
 
     renderLibrary(
       box,
@@ -993,16 +1128,23 @@
     }
 
     playlists[name] = [];
+
     saveNamedPlaylists(playlists);
 
-    if (nameInput) nameInput.value = "";
+    if (nameInput) {
+      nameInput.value = "";
+    }
 
     refreshNamedPlaylistSelect();
 
     const select = $("namedPlaylistSelect");
-    if (select) select.value = name;
+
+    if (select) {
+      select.value = name;
+    }
 
     renderSelectedPlaylist();
+
     setStatus("📂 Nayi playlist ban gayi.");
   }
 
@@ -1024,12 +1166,17 @@
 
     if (!playlists[name]) return;
 
-    if (playlists[name].some(item => item.videoId === song.videoId)) {
+    if (
+      playlists[name].some(item =>
+        item.videoId === song.videoId
+      )
+    ) {
       setStatus("Gaana pehle se playlist mein hai.");
       return;
     }
 
     playlists[name].unshift(song);
+
     saveNamedPlaylists(playlists);
     renderSelectedPlaylist();
 
@@ -1045,7 +1192,10 @@
       return;
     }
 
-    const newName = prompt("Naya playlist naam:", oldName);
+    const newName = prompt(
+      "Naya playlist naam:",
+      oldName
+    );
 
     if (!newName?.trim()) return;
 
@@ -1058,10 +1208,12 @@
     }
 
     playlists[cleanName] = playlists[oldName];
+
     delete playlists[oldName];
 
     saveNamedPlaylists(playlists);
     refreshNamedPlaylistSelect();
+
     select.value = cleanName;
 
     setStatus("✏ Playlist rename ho gayi.");
@@ -1076,9 +1228,12 @@
       return;
     }
 
-    if (!confirm(`"${name}" delete karni hai?`)) return;
+    if (!confirm(`"${name}" delete karni hai?`)) {
+      return;
+    }
 
     const playlists = getNamedPlaylists();
+
     delete playlists[name];
 
     saveNamedPlaylists(playlists);
@@ -1095,7 +1250,8 @@
       return;
     }
 
-    const songs = getNamedPlaylists()[name] || [];
+    const songs =
+      getNamedPlaylists()[name] || [];
 
     if (!songs.length) {
       setStatus("Playlist khaali hai.");
@@ -1107,7 +1263,8 @@
         title: song.title,
         channel: song.channel,
         videoId: song.videoId,
-        youtubeLink: `https://www.youtube.com/watch?v=${song.videoId}`
+        youtubeLink:
+          `https://www.youtube.com/watch?v=${song.videoId}`
       })),
       name.replace(/[^a-z0-9_-]/gi, "_") + ".json"
     );
@@ -1170,7 +1327,8 @@
   // ==========================================
 
   function findLyrics() {
-    const song = getCurrentSong() || currentResults[0];
+    const song = getCurrentSong() ||
+      currentResults[0];
 
     if (!song) {
       setStatus("Pehle gaana play ya search karein.");
@@ -1200,7 +1358,9 @@
       window.webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
-      setStatus("Voice Search browser mein supported nahi hai.");
+      setStatus(
+        "Voice Search browser mein supported nahi hai."
+      );
       return;
     }
 
@@ -1216,6 +1376,7 @@
 
     recognition.onresult = event => {
       const text = event.results[0][0].transcript;
+
       input.value = text;
       searchSongs(text);
     };
@@ -1244,10 +1405,14 @@
     }
 
     radioLoading = true;
-    setStatus("📻 Radio naye gaane search kar raha hai...");
+
+    setStatus(
+      "📻 Radio naye gaane search kar raha hai..."
+    );
 
     try {
-      const query = input.value.trim() || "Hindi hit songs";
+      const query =
+        input.value.trim() || "Hindi hit songs";
 
       const url = new URL(
         "https://www.googleapis.com/youtube/v3/search"
@@ -1266,7 +1431,9 @@
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error?.message || "Radio search failed");
+        throw new Error(
+          data.error?.message || "Radio search failed"
+        );
       }
 
       const songs = (data.items || [])
@@ -1284,6 +1451,7 @@
       if (!songs.length) {
         radioMode = false;
         updateMusicButtons();
+
         setStatus("Radio ke liye gaane nahi mile.");
         return;
       }
@@ -1292,12 +1460,15 @@
       currentIndex = 0;
 
       playSong(songs[0], songs, 0);
+
       setStatus("📻 Radio Mode ON.");
 
     } catch (error) {
       radioMode = false;
       updateMusicButtons();
+
       setStatus("Radio error: " + error.message);
+
     } finally {
       radioLoading = false;
     }
@@ -1322,7 +1493,8 @@
         ? `${symbol} ON`
         : `${symbol} OFF`;
 
-      button.title = `${name}: ${active ? "ON" : "OFF"}`;
+      button.title =
+        `${name}: ${active ? "ON" : "OFF"}`;
     });
   }
 
@@ -1336,11 +1508,17 @@
       sleepTimerId = null;
     }
 
-    const minutes = Number($("sleepTimerSelect")?.value || 0);
+    const minutes = Number(
+      $("sleepTimerSelect")?.value || 0
+    );
+
     const timerStatus = $("sleepTimerStatus");
 
     if (!minutes) {
-      if (timerStatus) timerStatus.textContent = "⏱ OFF";
+      if (timerStatus) {
+        timerStatus.textContent = "⏱ OFF";
+      }
+
       setStatus("Sleep Timer OFF.");
       return;
     }
@@ -1364,25 +1542,37 @@
         placeholder.style.display = "";
       }
 
-      if (timerStatus) timerStatus.textContent = "⏱ STOPPED";
+      if (timerStatus) {
+        timerStatus.textContent = "⏱ STOPPED";
+      }
 
-      setStatus("Sleep Timer ne music band kar diya.");
+      setStatus(
+        "Sleep Timer ne music band kar diya."
+      );
+
       sleepTimerId = null;
+
     }, minutes * 60 * 1000);
 
-    setStatus(`⏱ Music ${minutes} minute baad band hoga.`);
+    setStatus(
+      `⏱ Music ${minutes} minute baad band hoga.`
+    );
   }
 
   // ==========================================
-  // NEW FEATURE PANEL
+  // MUSIC CONTROL PANEL
   // ==========================================
 
   function addFeatureControls() {
-    const playerSection = document.querySelector(".player-section");
+    const playerSection =
+      document.querySelector(".player-section");
 
-    if (!playerSection || $("extraMusicFeatures")) return;
+    if (!playerSection || $("extraMusicFeatures")) {
+      return;
+    }
 
     const panel = document.createElement("section");
+
     panel.id = "extraMusicFeatures";
     panel.className = "library-section";
 
@@ -1416,6 +1606,7 @@
         <option value="30">30 MIN</option>
         <option value="60">60 MIN</option>
       </select>
+
       <button type="button" id="setSleepTimerBtn" title="Set Timer">⏱</button>
       <p id="sleepTimerStatus">⏱ OFF</p>
 
@@ -1428,48 +1619,83 @@
       </div>
     `;
 
-    playerSection.insertAdjacentElement("afterend", panel);
+    playerSection.insertAdjacentElement(
+      "afterend",
+      panel
+    );
 
     $("trendingBtn").addEventListener("click", () => {
       input.value = "trending Hindi songs";
       searchSongs(input.value);
     });
 
-    $("smartPlaylistBtn").addEventListener("click", showRecommendations);
-    $("lyricsBtn").addEventListener("click", findLyrics);
+    $("smartPlaylistBtn").addEventListener(
+      "click",
+      showRecommendations
+    );
+
+    $("lyricsBtn").addEventListener(
+      "click",
+      findLyrics
+    );
+
     $("shuffleBtn").addEventListener("click", () => {
       shuffleMode = !shuffleMode;
+
       updateMusicButtons();
-      setStatus(shuffleMode ? "Shuffle ON." : "Shuffle OFF.");
+
+      setStatus(
+        shuffleMode ? "Shuffle ON." : "Shuffle OFF."
+      );
     });
 
     $("repeatBtn").addEventListener("click", () => {
       repeatMode = !repeatMode;
+
       updateMusicButtons();
-      setStatus(repeatMode ? "Repeat ON." : "Repeat OFF.");
+
+      setStatus(
+        repeatMode ? "Repeat ON." : "Repeat OFF."
+      );
     });
 
     $("radioBtn").addEventListener("click", () => {
       radioMode = !radioMode;
+
       updateMusicButtons();
 
-      if (radioMode) loadRadioSongs();
-      else setStatus("Radio OFF.");
+      if (radioMode) {
+        loadRadioSongs();
+      } else {
+        setStatus("Radio OFF.");
+      }
     });
 
-    $("nextBtn").addEventListener("click", playNextSong);
-    $("previousBtn").addEventListener("click", playPreviousSong);
-    $("setSleepTimerBtn").addEventListener("click", setSleepTimer);
+    $("nextBtn").addEventListener(
+      "click",
+      playNextSong
+    );
+
+    $("previousBtn").addEventListener(
+      "click",
+      playPreviousSong
+    );
+
+    $("setSleepTimerBtn").addEventListener(
+      "click",
+      setSleepTimer
+    );
   }
 
   // ==========================================
-  // NEW TOOLS PANEL
+  // PRAFUL MUSIC TOOLS - END OF WEBSITE
   // ==========================================
 
   function addNewFeatures() {
     if ($("prafulNewFeatures")) return;
 
     const panel = document.createElement("section");
+
     panel.id = "prafulNewFeatures";
     panel.className = "library-section";
 
@@ -1482,6 +1708,7 @@
       </div>
 
       <h3>😊 MOOD MUSIC</h3>
+
       <div class="card-buttons feature-buttons">
         <button type="button" data-mood="happy" title="Happy">😊</button>
         <button type="button" data-mood="sad" title="Sad">😢</button>
@@ -1496,7 +1723,13 @@
       </div>
 
       <h3>📂 MULTIPLE PLAYLISTS</h3>
-      <input id="newPlaylistName" type="text" maxlength="40" placeholder="Playlist name">
+
+      <input
+        id="newPlaylistName"
+        type="text"
+        maxlength="40"
+        placeholder="Playlist name"
+      >
 
       <div class="card-buttons feature-buttons">
         <button type="button" id="createPlaylistBtn" title="Create">➕</button>
@@ -1516,17 +1749,26 @@
       <div id="namedPlaylistResults" class="results"></div>
 
       <h3>📊 LISTENING STATISTICS</h3>
+
       <button type="button" id="statsBtn" title="Statistics">📊</button>
+
       <div id="statisticsResults" class="results"></div>
 
       <h3>💾 BACKUP AND RESTORE</h3>
+
       <div class="card-buttons feature-buttons">
         <button type="button" id="backupBtn" title="Backup">💾</button>
         <button type="button" id="restoreBtn" title="Restore">📥</button>
-        <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+        <input
+          type="file"
+          id="restoreFile"
+          accept=".json,application/json"
+          hidden
+        >
       </div>
 
       <h3>🔗 SHARE / VOICE / APP</h3>
+
       <div class="card-buttons feature-buttons">
         <button type="button" id="shareSongBtn" title="Share">🔗</button>
         <button type="button" id="voiceSearchBtn" title="Voice Search">🎙</button>
@@ -1538,14 +1780,8 @@
       </p>
     `;
 
-    const topTen = $("topTenSection");
-    const featurePanel = $("extraMusicFeatures");
-
-    if (topTen) {
-      topTen.insertAdjacentElement("afterend", panel);
-    } else if (featurePanel) {
-      featurePanel.insertAdjacentElement("afterend", panel);
-    }
+    // TOOLS PANEL ALWAYS AT THE END
+    document.body.appendChild(panel);
 
     panel.querySelectorAll("[data-mood]").forEach(button => {
       button.addEventListener("click", () => {
@@ -1553,15 +1789,45 @@
       });
     });
 
-    $("createPlaylistBtn").addEventListener("click", createNamedPlaylist);
-    $("renamePlaylistBtn").addEventListener("click", renameNamedPlaylist);
-    $("deletePlaylistBtn").addEventListener("click", deleteNamedPlaylist);
-    $("namedPlaylistSelect").addEventListener("change", renderSelectedPlaylist);
-    $("addCurrentSongBtn").addEventListener("click", addCurrentSongToNamedPlaylist);
-    $("downloadPlaylistBtn").addEventListener("click", downloadNamedPlaylist);
+    $("createPlaylistBtn").addEventListener(
+      "click",
+      createNamedPlaylist
+    );
 
-    $("statsBtn").addEventListener("click", showStatistics);
-    $("backupBtn").addEventListener("click", createBackup);
+    $("renamePlaylistBtn").addEventListener(
+      "click",
+      renameNamedPlaylist
+    );
+
+    $("deletePlaylistBtn").addEventListener(
+      "click",
+      deleteNamedPlaylist
+    );
+
+    $("namedPlaylistSelect").addEventListener(
+      "change",
+      renderSelectedPlaylist
+    );
+
+    $("addCurrentSongBtn").addEventListener(
+      "click",
+      addCurrentSongToNamedPlaylist
+    );
+
+    $("downloadPlaylistBtn").addEventListener(
+      "click",
+      downloadNamedPlaylist
+    );
+
+    $("statsBtn").addEventListener(
+      "click",
+      showStatistics
+    );
+
+    $("backupBtn").addEventListener(
+      "click",
+      createBackup
+    );
 
     $("restoreBtn").addEventListener("click", () => {
       $("restoreFile").click();
@@ -1583,24 +1849,32 @@
       shareSong(song);
     });
 
-    $("voiceSearchBtn").addEventListener("click", startVoiceSearch);
+    $("voiceSearchBtn").addEventListener(
+      "click",
+      startVoiceSearch
+    );
 
-    $("installAppBtn").addEventListener("click", async () => {
-      if (!deferredInstallPrompt) {
-        setStatus("Chrome menu se Install App chunein.");
-        return;
+    $("installAppBtn").addEventListener(
+      "click",
+      async () => {
+        if (!deferredInstallPrompt) {
+          setStatus(
+            "Chrome menu se Install App chunein."
+          );
+          return;
+        }
+
+        deferredInstallPrompt.prompt();
+
+        try {
+          await deferredInstallPrompt.userChoice;
+        } catch (error) {
+          console.error(error);
+        }
+
+        deferredInstallPrompt = null;
       }
-
-      deferredInstallPrompt.prompt();
-
-      try {
-        await deferredInstallPrompt.userChoice;
-      } catch (error) {
-        console.error(error);
-      }
-
-      deferredInstallPrompt = null;
-    });
+    );
 
     refreshNamedPlaylistSelect();
   }
@@ -1613,6 +1887,7 @@
     if ($("topTenSection")) return;
 
     const section = document.createElement("section");
+
     section.id = "topTenSection";
     section.className = "library-section";
 
@@ -1623,13 +1898,17 @@
           <h2>🏆 TOP 10 MOST PLAYED</h2>
         </div>
       </div>
+
       <div id="topTenResults" class="results"></div>
     `;
 
     const features = $("extraMusicFeatures");
 
     if (features) {
-      features.insertAdjacentElement("afterend", section);
+      features.insertAdjacentElement(
+        "afterend",
+        section
+      );
     }
   }
 
@@ -1637,14 +1916,20 @@
   // PWA INSTALL
   // ==========================================
 
-  window.addEventListener("beforeinstallprompt", event => {
-    event.preventDefault();
-    deferredInstallPrompt = event;
-  });
+  window.addEventListener(
+    "beforeinstallprompt",
+    event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+    }
+  );
 
   window.addEventListener("appinstalled", () => {
     deferredInstallPrompt = null;
-    setStatus("📱 PRAFUL MUSIC WEB install ho gaya.");
+
+    setStatus(
+      "📱 PRAFUL MUSIC WEB install ho gaya."
+    );
   });
 
   // ==========================================
@@ -1671,6 +1956,7 @@
     if ($("prafulSearchFilters")) return;
 
     const wrapper = document.createElement("div");
+
     wrapper.id = "prafulSearchFilters";
     wrapper.className = "card-buttons feature-buttons";
 
@@ -1680,7 +1966,10 @@
       <button type="button" data-filter="favorites" title="Favorites Only">♥</button>
     `;
 
-    results.parentElement?.insertBefore(wrapper, results);
+    results.parentElement?.insertBefore(
+      wrapper,
+      results
+    );
 
     wrapper.querySelectorAll("[data-filter]").forEach(button => {
       button.addEventListener("click", () => {
@@ -1697,8 +1986,13 @@
   function decorateSearchChips() {
     document.querySelectorAll("[data-query]").forEach(button => {
       const label = button.textContent.trim();
+
       button.title = label || "Search";
-      button.setAttribute("aria-label", label || "Search");
+      button.setAttribute(
+        "aria-label",
+        label || "Search"
+      );
+
       button.textContent = "🔍";
     });
   }
@@ -1712,7 +2006,8 @@
     const day = 24 * 60 * 60 * 1000;
 
     const history = loadData(STORAGE.history).filter(song =>
-      song.playedAt && now - song.playedAt < day
+      song.playedAt &&
+      now - song.playedAt < day
     );
 
     saveData(STORAGE.history, history);
@@ -1734,12 +2029,14 @@
   renderLibraries();
   renderQueue();
   updateMusicButtons();
-  loadYouTubeAPI();
 
+  loadYouTubeAPI();
   cleanupHistory();
 
   setInterval(cleanupHistory, 60 * 1000);
 
-  setStatus("🔍 Gaana search karne ke liye upar likhein.");
+  setStatus(
+    "🔍 Gaana search karne ke liye upar likhein."
+  );
 
 })();

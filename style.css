@@ -570,40 +570,93 @@ footer span {
 }
 
 
-/* ===== PRAFUL MUSIC FEATURE BUTTON DESIGN ===== */
+
+/* ===== THEME MATCHING MUSIC BUTTONS ===== */
 
 .feature-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin: 18px 0;
+  margin: 20px 0;
 }
 
 .feature-buttons button,
 .sleep-tools button {
-  border: 1px solid rgba(255,255,255,0.25);
-  border-radius: 14px;
   padding: 13px 22px;
-  background: linear-gradient(135deg, #ff2678, #ff593d);
-  color: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  color: var(--button-text);
   font-size: 14px;
   font-weight: 800;
-  letter-spacing: 0.5px;
   cursor: pointer;
-  box-shadow: 0 5px 18px rgba(255,38,120,0.25);
-  transition: all 0.25s ease;
+  box-shadow: 0 5px 18px var(--line);
+  transition: all .25s ease;
 }
 
 .feature-buttons button:hover,
 .sleep-tools button:hover {
   transform: translateY(-4px);
-  box-shadow: 0 9px 24px rgba(255,38,120,0.4);
   filter: brightness(1.15);
 }
 
 .feature-buttons button:active,
 .sleep-tools button:active {
-  transform: scale(0.96);
+  transform: scale(.96);
+}
+
+.sleep-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel2);
+}
+
+.sleep-tools label {
+  font-weight: 800;
+}
+
+.sleep-tools select {
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.sleep-tools p {
+  flex-basis: 100%;
+  margin: 5px 0 0;
+  color: var(--pink);
+  font-weight: 700;
+}
+
+.feature-note {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--panel2);
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .feature-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .feature-buttons button,
+  .sleep-tools button,
+  .sleep-tools select {
+    width: 100%;
+    min-height: 46px;
+  }
 }
 
 /* Sleep Timer Design */

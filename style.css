@@ -568,3 +568,107 @@ footer span {
     margin: 18px 0;
   }
 }
+
+
+/* ===== PRAFUL MUSIC FEATURE BUTTON DESIGN ===== */
+
+.feature-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.feature-buttons button,
+.sleep-tools button {
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 14px;
+  padding: 13px 22px;
+  background: linear-gradient(135deg, #ff2678, #ff593d);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(255,38,120,0.25);
+  transition: all 0.25s ease;
+}
+
+.feature-buttons button:hover,
+.sleep-tools button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 24px rgba(255,38,120,0.4);
+  filter: brightness(1.15);
+}
+
+.feature-buttons button:active,
+.sleep-tools button:active {
+  transform: scale(0.96);
+}
+
+/* Sleep Timer Design */
+
+.sleep-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+}
+
+.sleep-tools label {
+  font-weight: 800;
+}
+
+.sleep-tools select {
+  padding: 11px 16px;
+  border: 1px solid #22c982;
+  border-radius: 10px;
+  background: #102b20;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sleep-tools p {
+  flex-basis: 100%;
+  margin: 5px 0 0;
+  color: #7fffc1;
+  font-weight: 600;
+}
+
+.feature-note {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(34,201,130,0.08);
+  color: #9fffd0;
+  line-height: 1.6;
+}
+
+/* Mobile Design */
+
+@media (max-width: 600px) {
+  .feature-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .feature-buttons button,
+  .sleep-tools button {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .sleep-tools {
+    align-items: stretch;
+  }
+
+  .sleep-tools select {
+    width: 100%;
+  }
+}
+

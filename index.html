@@ -83,7 +83,6 @@
 
   <!-- HEADER -->
   <header class="hero">
-
     <div class="hero-top">
       <div class="brand">
         <span class="brand-icon">♫</span>
@@ -118,7 +117,6 @@
 
       <p>Apne favourite gaane search karein aur YouTube par sunein.</p>
     </div>
-
   </header>
 
   <!-- MAIN CONTENT -->
@@ -126,11 +124,9 @@
 
     <!-- SEARCH -->
     <section class="search-panel">
-
       <h2>♫ FIND YOUR MUSIC</h2>
 
       <form id="searchForm">
-
         <input
           id="searchInput"
           type="search"
@@ -142,51 +138,39 @@
         <button type="submit" aria-label="Search" title="Search">
           🔍
         </button>
-
       </form>
 
       <!-- MUSIC CATEGORIES -->
       <div class="chips">
-
         <button type="button" data-query="latest Bollywood songs 2026">🆕</button>
         <button type="button" data-query="old Hindi songs classics">🎞️</button>
         <button type="button" data-query="Kishore Kumar songs">🎤</button>
         <button type="button" data-query="Arijit Singh songs">🎧</button>
         <button type="button" data-query="Lata Mangeshkar songs">🎼</button>
         <button type="button" data-query="Hindi romantic songs">❤️</button>
-
       </div>
 
       <p id="status" role="status" aria-live="polite">
         Gaana search karne ke liye upar likhein.
       </p>
-
     </section>
 
     <!-- PLAYER -->
     <section class="player-section">
-
       <div class="section-heading">
-
         <div>
           <p class="eyebrow">ENJOY YOUR MUSIC</p>
           <h2>NOW PLAYING</h2>
         </div>
 
         <span class="playing-label">♫ PLAYER</span>
-
       </div>
 
       <div class="player-wrap">
-
         <div id="playerPlaceholder">
-
           <div class="big-music-icon">♫</div>
-
           <p>Search result mein PLAY dabayein.</p>
-
           <span>Aapka music yahan chalega</span>
-
         </div>
 
         <iframe
@@ -195,60 +179,25 @@
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen>
         </iframe>
-
       </div>
-
     </section>
 
-    <!-- SEARCH RESULTS -->
-    <section class="results-section">
-
+    <!-- DISCOVER MUSIC: SAME PLACE -->
+    <section class="results-section" id="discoverMusicSection">
       <div class="section-heading">
         <div>
           <p class="eyebrow">DISCOVER MUSIC</p>
           <h2>🔍 SEARCH RESULTS</h2>
         </div>
+
+        <span class="discover-live">● LIVE</span>
       </div>
 
       <div id="results" class="results"></div>
-
     </section>
 
-    <!-- PLAYLIST -->
-    <section class="library-section">
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">YOUR COLLECTION</p>
-          <h2>📂 MY PLAYLIST</h2>
-        </div>
-      </div>
-
-      <div id="playlistResults" class="results empty-library">
-        Your playlist will appear here.
-      </div>
-
-    </section>
-
-    <!-- FAVOURITES -->
-    <section class="library-section">
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">YOUR FAVOURITES</p>
-          <h2>❤️ FAVOURITE SONGS</h2>
-        </div>
-      </div>
-
-      <div id="favoriteResults" class="results empty-library">
-        Your favourite songs will appear here.
-      </div>
-
-    </section>
-
-    <!-- RECENTLY PLAYED -->
-    <section class="library-section">
-
+    <!-- RECENTLY PLAYED: SAME PLACE -->
+    <section class="library-section" id="historySection">
       <div class="section-heading">
         <div>
           <p class="eyebrow">LISTEN AGAIN</p>
@@ -259,18 +208,46 @@
       <div id="historyResults" class="results empty-library">
         Recently played songs will appear here.
       </div>
+    </section>
 
+    <!-- MY PLAYLIST: MOVED TO END -->
+    <section class="library-section premium-library playlist-premium" id="playlistSection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR COLLECTION</p>
+          <h2>📂 MY PLAYLIST</h2>
+        </div>
+
+        <span class="library-icon">♫</span>
+      </div>
+
+      <div id="playlistResults" class="results empty-library">
+        📂 Playlist khaali hai.
+      </div>
+    </section>
+
+    <!-- FAVOURITES: MOVED TO END -->
+    <section class="library-section premium-library favorites-premium" id="favoriteSection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR FAVOURITES</p>
+          <h2>❤️ FAVOURITE SONGS</h2>
+        </div>
+
+        <span class="library-icon">♥</span>
+      </div>
+
+      <div id="favoriteResults" class="results empty-library">
+        ♡ Favorite khaali hai.
+      </div>
     </section>
 
   </main>
 
   <!-- FOOTER -->
   <footer>
-
     <p>♫ PRAFUL BAMBHANIYA KI MUSIC WEB</p>
-
     <span>Made with ♥ for music lovers</span>
-
   </footer>
 
   <!-- CONFIGURATION -->

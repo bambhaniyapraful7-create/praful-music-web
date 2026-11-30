@@ -1294,3 +1294,212 @@ body {
     background-position: 0% 50%;
   }
 }
+
+
+/* =====================================
+   📂 MY PLAYLIST - PREMIUM NEON
+===================================== */
+
+#playlistSection.premium-library {
+  position: relative;
+  overflow: hidden;
+  margin-top: 30px;
+  padding: 26px;
+  border: 1px solid rgba(0, 255, 180, .55);
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg,
+      rgba(0, 255, 160, .13),
+      rgba(5, 20, 35, .88),
+      rgba(0, 120, 100, .18));
+  box-shadow:
+    0 0 18px rgba(0, 255, 160, .18),
+    inset 0 0 25px rgba(0, 255, 160, .06);
+  animation: playlistGlow 4s ease-in-out infinite;
+}
+
+#playlistSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(0, 255, 180, .18),
+    transparent
+  );
+  background-size: 250% 250%;
+  animation: playlistShine 6s linear infinite;
+  pointer-events: none;
+}
+
+#playlistSection > * {
+  position: relative;
+  z-index: 1;
+}
+
+#playlistSection h2 {
+  color: #65ffd0;
+  text-shadow: 0 0 14px rgba(0, 255, 180, .55);
+}
+
+#playlistSection .eyebrow {
+  color: #9affdc;
+}
+
+#playlistSection .library-icon {
+  color: #65ffd0;
+  font-size: 30px;
+  text-shadow: 0 0 18px #00ffaa;
+}
+
+#playlistSection .video-card {
+  border-color: rgba(0, 255, 180, .3);
+  background: rgba(5, 30, 30, .75);
+  backdrop-filter: blur(12px);
+}
+
+#playlistSection .video-card:hover {
+  border-color: #00ffb0;
+  box-shadow: 0 0 22px rgba(0, 255, 180, .35);
+}
+
+
+/* =====================================
+   ❤️ FAVOURITES - PREMIUM NEON
+===================================== */
+
+#favoriteSection.premium-library {
+  position: relative;
+  overflow: hidden;
+  margin-top: 25px;
+  margin-bottom: 35px;
+  padding: 26px;
+  border: 1px solid rgba(255, 70, 150, .6);
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg,
+      rgba(255, 40, 120, .16),
+      rgba(35, 8, 30, .9),
+      rgba(120, 20, 80, .2));
+  box-shadow:
+    0 0 20px rgba(255, 40, 140, .2),
+    inset 0 0 25px rgba(255, 70, 150, .06);
+  animation: favoriteGlow 4s ease-in-out infinite;
+}
+
+#favoriteSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 70, 150, .2),
+    transparent
+  );
+  background-size: 250% 250%;
+  animation: favoriteShine 6s linear infinite;
+  pointer-events: none;
+}
+
+#favoriteSection > * {
+  position: relative;
+  z-index: 1;
+}
+
+#favoriteSection h2 {
+  color: #ff8fbd;
+  text-shadow: 0 0 14px rgba(255, 50, 140, .65);
+}
+
+#favoriteSection .eyebrow {
+  color: #ffb2d0;
+}
+
+#favoriteSection .library-icon {
+  color: #ff72ad;
+  font-size: 30px;
+  text-shadow: 0 0 18px #ff2385;
+}
+
+#favoriteSection .video-card {
+  border-color: rgba(255, 80, 160, .3);
+  background: rgba(35, 8, 28, .78);
+  backdrop-filter: blur(12px);
+}
+
+#favoriteSection .video-card:hover {
+  border-color: #ff4f9b;
+  box-shadow: 0 0 22px rgba(255, 50, 140, .4);
+}
+
+
+/* ---------- SHARED PREMIUM EFFECTS ---------- */
+
+#playlistSection .empty-library,
+#favoriteSection .empty-library {
+  border-style: dashed;
+  background: rgba(255, 255, 255, .045);
+  backdrop-filter: blur(10px);
+}
+
+#playlistSection .video-card,
+#favoriteSection .video-card {
+  transition: transform .3s ease, box-shadow .3s ease,
+              border-color .3s ease;
+}
+
+#playlistSection .video-card:hover,
+#favoriteSection .video-card:hover {
+  transform: translateY(-5px);
+}
+
+@keyframes playlistGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(0, 255, 160, .15);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(0, 255, 160, .35);
+  }
+}
+
+@keyframes playlistShine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 250% 50%; }
+}
+
+@keyframes favoriteGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 40, 140, .15);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(255, 40, 140, .38);
+  }
+}
+
+@keyframes favoriteShine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 250% 50%; }
+}
+
+/* MOBILE */
+@media (max-width: 560px) {
+  #playlistSection,
+  #favoriteSection {
+    padding: 17px;
+    border-radius: 18px;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  #playlistSection,
+  #playlistSection::before,
+  #favoriteSection,
+  #favoriteSection::before {
+    animation: none;
+  }
+}

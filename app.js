@@ -25,7 +25,8 @@
     playlist: "praful_music_playlist",
     favorites: "praful_music_favorites",
     history: "praful_music_history",
-    plays: "praful_music_play_counts"
+    plays: "praful_music_play_counts",
+    namedPlaylists: "praful_music_named_playlists"
   };
 
   let currentResults = [];
@@ -38,6 +39,7 @@
   let ytPlayer = null;
   let pendingVideoId = null;
   let radioLoading = false;
+  let deferredInstallPrompt = null;
 
   // LOCAL STORAGE
   function loadData(storageKey) {
@@ -52,11 +54,7 @@
           now - song.playedAt < 24 * 60 * 60 * 1000
         );
 
-        localStorage.setItem(
-          storageKey,
-          JSON.stringify(recentSongs)
-        );
-
+        localStorage.setItem(storageKey, JSON.stringify(recentSongs));
         return recentSongs;
       }
 
@@ -72,6 +70,19 @@
 
   function setStatus(message) {
     statusBox.textContent = message;
+  }
+
+  // NAMED PLAYLIST STORAGE
+  function getNamedPlaylists() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE.namedPlaylists)) || {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveNamedPlaylists(data) {
+    localStorage.setItem(STORAGE.namedPlaylists, JSON.stringify(data));
   }
 
   // YOUTUBE IFRAME API
@@ -119,6 +130,7 @@
     });
   }
 
+  // TOP 10 PLAY COUNT
   function updatePlayCount(song) {
     const counts = loadData(STORAGE.plays);
     const found = counts.find(item => item.videoId === song.videoId);
@@ -306,7 +318,7 @@
     }
   }
 
-  // PLAYLIST
+  // OLD PLAYLIST
   function addToPlaylist(song) {
     const playlist = loadData(STORAGE.playlist);
 
@@ -464,6 +476,7 @@
     });
   }
 
+  // TOP 10
   function renderTopTen() {
     const container = document.getElementById("topTenResults");
     if (!container) return;
@@ -643,7 +656,7 @@
     }
   }
 
-  // MUSIC CONTROLS
+  // MUSIC BUTTONS
   function updateMusicButtons() {
     const shuffleBtn = document.getElementById("shuffleBtn");
     const repeatBtn = document.getElementById("repeatBtn");
@@ -668,13 +681,13 @@
     }
   }
 
+  // MAIN MUSIC FEATURES
   function addFeatureControls() {
     const playerSection = document.querySelector(".player-section");
 
-    if (
-      !playerSection ||
-      document.getElementById("extraMusicFeatures")
-    ) return;
+    if (!playerSection || document.getElementById("extraMusicFeatures")) {
+      return;
+    }
 
     const panel = document.createElement("div");
     panel.id = "extraMusicFeatures";
@@ -726,156 +739,474 @@
 
     playerSection.insertAdjacentElement("afterend", panel);
 
-    // TRENDING
-    document.getElementById("trendingBtn")
-      .addEventListener("click", () => {
-        input.value = "trending Hindi songs 2026";
-        searchSongs(input.value);
-      });
+    document.getElementById("trendingBtn").addEventListener("click", () => {
+      input.value = "trending Hindi songs 2026";
+      searchSongs(input.value);
+    });
 
     // SMART PLAYLIST
-    document.getElementById("smartPlaylistBtn")
-      .addEventListener("click", () => {
-        const combined = [
-          ...loadData(STORAGE.history),
-          ...loadData(STORAGE.favorites),
-          ...loadData(STORAGE.playlist)
-        ];
+    document.getElementById("smartPlaylistBtn").addEventListener("click", () => {
+      const combined = [
+        ...loadData(STORAGE.history),
+        ...loadData(STORAGE.favorites),
+        ...loadData(STORAGE.playlist)
+      ];
 
-        const unique = [];
-        const seen = new Set();
+      const unique = [];
+      const seen = new Set();
 
-        for (const song of combined) {
-          if (song && song.videoId && !seen.has(song.videoId)) {
-            seen.add(song.videoId);
-            unique.push(song);
-          }
+      for (const song of combined) {
+        if (song && song.videoId && !seen.has(song.videoId)) {
+          seen.add(song.videoId);
+          unique.push(song);
         }
+      }
 
-        renderLibrary(
-          document.getElementById("smartPlaylistResults"),
-          unique,
-          "history",
-          "Smart Playlist banane ke liye pehle kuch gaane play ya favorite karein."
-        );
+      renderLibrary(
+        document.getElementById("smartPlaylistResults"),
+        unique,
+        "history",
+        "Smart Playlist banane ke liye pehle kuch gaane play ya favorite karein."
+      );
 
-        setStatus(
-          unique.length
-            ? `Smart Playlist ready: ${unique.length} gaane.`
-            : "Smart Playlist ke liye pehle gaane play ya favourite karein."
-        );
-      });
+      setStatus(
+        unique.length
+          ? `Smart Playlist ready: ${unique.length} gaane.`
+          : "Smart Playlist ke liye pehle gaane play ya favourite karein."
+      );
+    });
 
     // LYRICS
-    document.getElementById("lyricsBtn")
-      .addEventListener("click", () => {
-        const current =
-          loadData(STORAGE.history)[0] || currentResults[0];
+    document.getElementById("lyricsBtn").addEventListener("click", () => {
+      const current = loadData(STORAGE.history)[0] || currentResults[0];
 
-        if (!current) {
-          setStatus("Pehle koi gaana play ya search karein.");
-          return;
-        }
+      if (!current) {
+        setStatus("Pehle koi gaana play ya search karein.");
+        return;
+      }
 
-        const query = encodeURIComponent(
-          `${current.title} ${current.channel} lyrics`
-        );
+      const query = encodeURIComponent(
+        `${current.title} ${current.channel} lyrics`
+      );
 
-        window.open(
-          `https://www.youtube.com/results?search_query=${query}`,
-          "_blank",
-          "noopener"
-        );
+      window.open(
+        `https://www.youtube.com/results?search_query=${query}`,
+        "_blank",
+        "noopener"
+      );
 
-        setStatus("Lyrics ke liye YouTube search khol diya.");
-      });
+      setStatus("Lyrics ke liye YouTube search khol diya.");
+    });
 
     // SHUFFLE
-    document.getElementById("shuffleBtn")
-      .addEventListener("click", () => {
-        shuffleMode = !shuffleMode;
-        updateMusicButtons();
-        setStatus(shuffleMode ? "Shuffle ON ho gaya." : "Shuffle OFF ho gaya.");
-      });
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      shuffleMode = !shuffleMode;
+      updateMusicButtons();
+      setStatus(shuffleMode ? "Shuffle ON ho gaya." : "Shuffle OFF ho gaya.");
+    });
 
     // REPEAT
-    document.getElementById("repeatBtn")
-      .addEventListener("click", () => {
-        repeatMode = !repeatMode;
-        updateMusicButtons();
-        setStatus(repeatMode ? "Repeat ON ho gaya." : "Repeat OFF ho gaya.");
-      });
+    document.getElementById("repeatBtn").addEventListener("click", () => {
+      repeatMode = !repeatMode;
+      updateMusicButtons();
+      setStatus(repeatMode ? "Repeat ON ho gaya." : "Repeat OFF ho gaya.");
+    });
 
     // RADIO
-    document.getElementById("radioBtn")
-      .addEventListener("click", () => {
-        radioMode = !radioMode;
-        updateMusicButtons();
+    document.getElementById("radioBtn").addEventListener("click", () => {
+      radioMode = !radioMode;
+      updateMusicButtons();
 
-        if (radioMode) {
-          if (!playbackQueue.length) {
-            loadRadioSongs();
-          }
-          setStatus("Radio Mode ON.");
-        } else {
-          setStatus("Radio Mode OFF.");
-        }
-      });
+      if (radioMode) {
+        if (!playbackQueue.length) loadRadioSongs();
+        setStatus("Radio Mode ON.");
+      } else {
+        setStatus("Radio Mode OFF.");
+      }
+    });
 
     // NEXT SONG
-    document.getElementById("nextBtn")
-      .addEventListener("click", () => {
-        if (!playbackQueue.length) {
-          setStatus("Pehle koi gaana play karein.");
-          return;
-        }
-        playNextSong();
-      });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (!playbackQueue.length) {
+        setStatus("Pehle koi gaana play karein.");
+        return;
+      }
+      playNextSong();
+    });
 
     // SLEEP TIMER
-    document.getElementById("setSleepTimerBtn")
-      .addEventListener("click", () => {
-        if (sleepTimerId) {
-          clearTimeout(sleepTimerId);
-          sleepTimerId = null;
+    document.getElementById("setSleepTimerBtn").addEventListener("click", () => {
+      if (sleepTimerId) {
+        clearTimeout(sleepTimerId);
+        sleepTimerId = null;
+      }
+
+      const minutes = Number(
+        document.getElementById("sleepTimerSelect").value
+      );
+
+      const timerStatus = document.getElementById("sleepTimerStatus");
+
+      if (!minutes) {
+        timerStatus.textContent = "Timer off.";
+        return;
+      }
+
+      timerStatus.textContent =
+        `Music ${minutes} minute baad band ho jayega.`;
+
+      sleepTimerId = setTimeout(() => {
+        if (ytPlayer && ytPlayer.stopVideo) {
+          ytPlayer.stopVideo();
+        } else {
+          player.src = "";
         }
 
-        const minutes = Number(
-          document.getElementById("sleepTimerSelect").value
-        );
+        player.hidden = true;
+        player.style.display = "none";
 
-        const timerStatus =
-          document.getElementById("sleepTimerStatus");
-
-        if (!minutes) {
-          timerStatus.textContent = "Timer off.";
-          return;
+        if (placeholder) {
+          placeholder.hidden = false;
+          placeholder.style.display = "";
         }
 
-        timerStatus.textContent =
-          `Music ${minutes} minute baad band ho jayega.`;
-
-        sleepTimerId = setTimeout(() => {
-          if (ytPlayer && ytPlayer.stopVideo) {
-            ytPlayer.stopVideo();
-          } else {
-            player.src = "";
-          }
-
-          player.hidden = true;
-          player.style.display = "none";
-
-          if (placeholder) {
-            placeholder.hidden = false;
-            placeholder.style.display = "";
-          }
-
-          timerStatus.textContent = "Sleep Timer: music stopped.";
-          setStatus("Sleep Timer ne music band kar diya.");
-          sleepTimerId = null;
-        }, minutes * 60 * 1000);
-      });
+        timerStatus.textContent = "Sleep Timer: music stopped.";
+        setStatus("Sleep Timer ne music band kar diya.");
+        sleepTimerId = null;
+      }, minutes * 60 * 1000);
+    });
   }
+
+  // =====================================
+  // FIVE NEW FEATURES
+  // =====================================
+
+  function addNewFeatures() {
+    const panel = document.getElementById("extraMusicFeatures");
+    if (!panel || document.getElementById("prafulNewFeatures")) return;
+
+    const section = document.createElement("section");
+    section.id = "prafulNewFeatures";
+    section.className = "library-section";
+
+    section.innerHTML = `
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NEW TOOLS</p>
+          <h2>🚀 PRAFUL NEW FEATURES</h2>
+        </div>
+      </div>
+
+      <h3>🎵 MULTIPLE PLAYLISTS</h3>
+
+      <input
+        id="newPlaylistName"
+        type="text"
+        placeholder="Playlist ka naam likhein"
+        maxlength="40"
+      >
+
+      <div class="card-buttons feature-buttons">
+        <button type="button" id="createPlaylistBtn">
+          CREATE PLAYLIST
+        </button>
+      </div>
+
+      <select id="namedPlaylistSelect">
+        <option value="">Playlist Select Karein</option>
+      </select>
+
+      <div class="card-buttons feature-buttons">
+        <button type="button" id="addCurrentSongBtn">
+          + ADD CURRENT SONG
+        </button>
+
+        <button type="button" id="downloadPlaylistBtn">
+          ⬇ DOWNLOAD PLAYLIST
+        </button>
+      </div>
+
+      <div id="namedPlaylistResults" class="results"></div>
+
+      <h3>🔗 SHARE SONG</h3>
+      <button type="button" id="shareSongBtn">
+        SHARE CURRENT SONG
+      </button>
+
+      <h3>🎙 VOICE SEARCH</h3>
+      <button type="button" id="voiceSearchBtn">
+        🎤 SPEAK TO SEARCH
+      </button>
+
+      <h3>📱 INSTALL APP</h3>
+      <button type="button" id="installAppBtn">
+        INSTALL PRAFUL MUSIC
+      </button>
+
+      <p class="feature-note">
+        Voice Search ke liye microphone permission zaroori hai.
+        Install App browser support aur PWA setup par depend karta hai.
+      </p>
+    `;
+
+    panel.insertAdjacentElement("afterend", section);
+
+    const select = section.querySelector("#namedPlaylistSelect");
+    const playlistResultsBox =
+      section.querySelector("#namedPlaylistResults");
+
+    function renderSelectedPlaylist() {
+      const name = select.value;
+      const playlists = getNamedPlaylists();
+      const songs = playlists[name] || [];
+
+      renderLibrary(
+        playlistResultsBox,
+        songs,
+        "history",
+        "Is playlist mein abhi gaane nahi hain."
+      );
+    }
+
+    function refreshPlaylistSelect() {
+      const playlists = getNamedPlaylists();
+      const oldValue = select.value;
+
+      select.replaceChildren();
+
+      const first = document.createElement("option");
+      first.value = "";
+      first.textContent = "Playlist Select Karein";
+      select.appendChild(first);
+
+      Object.keys(playlists).forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+      });
+
+      if (playlists[oldValue]) {
+        select.value = oldValue;
+      }
+
+      renderSelectedPlaylist();
+    }
+
+    // CREATE PLAYLIST
+    section.querySelector("#createPlaylistBtn").addEventListener("click", () => {
+      const nameInput = section.querySelector("#newPlaylistName");
+      const name = nameInput.value.trim();
+
+      if (!name) {
+        setStatus("Playlist ka naam likhein.");
+        return;
+      }
+
+      const playlists = getNamedPlaylists();
+
+      if (playlists[name]) {
+        setStatus("Yeh playlist pehle se bani hui hai.");
+        return;
+      }
+
+      playlists[name] = [];
+      saveNamedPlaylists(playlists);
+
+      nameInput.value = "";
+      refreshPlaylistSelect();
+      select.value = name;
+      renderSelectedPlaylist();
+
+      setStatus("Nayi playlist ban gayi!");
+    });
+
+    select.addEventListener("change", renderSelectedPlaylist);
+
+    // ADD CURRENT SONG TO SELECTED PLAYLIST
+    section.querySelector("#addCurrentSongBtn").addEventListener("click", () => {
+      const name = select.value;
+      const song =
+        playbackQueue[currentIndex] || loadData(STORAGE.history)[0];
+
+      if (!name) {
+        setStatus("Pehle playlist select karein.");
+        return;
+      }
+
+      if (!song) {
+        setStatus("Pehle koi gaana play karein.");
+        return;
+      }
+
+      const playlists = getNamedPlaylists();
+
+      if (playlists[name].some(item => item.videoId === song.videoId)) {
+        setStatus("Yeh gaana playlist mein pehle se hai.");
+        return;
+      }
+
+      playlists[name].unshift(song);
+      saveNamedPlaylists(playlists);
+      renderSelectedPlaylist();
+
+      setStatus("Gaana playlist mein add ho gaya!");
+    });
+
+    // DOWNLOAD PLAYLIST LIST
+    section.querySelector("#downloadPlaylistBtn").addEventListener("click", () => {
+      const name = select.value;
+
+      if (!name) {
+        setStatus("Download ke liye playlist select karein.");
+        return;
+      }
+
+      const songs = getNamedPlaylists()[name] || [];
+
+      if (!songs.length) {
+        setStatus("Playlist khaali hai.");
+        return;
+      }
+
+      const downloadData = songs.map(song => ({
+        title: song.title,
+        channel: song.channel,
+        videoId: song.videoId,
+        youtubeLink: `https://www.youtube.com/watch?v=${song.videoId}`
+      }));
+
+      const file = new Blob(
+        [JSON.stringify(downloadData, null, 2)],
+        { type: "application/json" }
+      );
+
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download =
+        name.replace(/[^a-z0-9_-]/gi, "_") + ".json";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      setStatus("Playlist ki list download ho gayi!");
+    });
+
+    // SHARE CURRENT SONG
+    section.querySelector("#shareSongBtn").addEventListener("click", async () => {
+      const song =
+        playbackQueue[currentIndex] || loadData(STORAGE.history)[0];
+
+      if (!song) {
+        setStatus("Pehle koi gaana play karein.");
+        return;
+      }
+
+      const url =
+        "https://www.youtube.com/watch?v=" +
+        encodeURIComponent(song.videoId);
+
+      try {
+        if (navigator.share) {
+          await navigator.share({
+            title: song.title,
+            text: "Listen to this song on PRAFUL MUSIC WEB",
+            url
+          });
+
+          setStatus("Song share kar diya.");
+        } else if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(url);
+          setStatus("Song link copy ho gaya!");
+        } else {
+          window.prompt("Song link copy karein:", url);
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          setStatus("Share nahi ho saka. Link copy karne ki koshish karein.");
+        }
+      }
+    });
+
+    // VOICE SEARCH
+    section.querySelector("#voiceSearchBtn").addEventListener("click", () => {
+      const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        setStatus("Voice Search is browser mein supported nahi hai.");
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = "hi-IN";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        setStatus("🎙 Bolna shuru karein...");
+      };
+
+      recognition.onresult = event => {
+        const spokenText = event.results[0][0].transcript;
+        input.value = spokenText;
+        searchSongs(spokenText);
+      };
+
+      recognition.onerror = () => {
+        setStatus("Voice Search error. Microphone permission check karein.");
+      };
+
+      recognition.onend = () => {
+        // Voice recognition finished.
+      };
+
+      try {
+        recognition.start();
+      } catch {
+        setStatus("Voice Search dobara try karein.");
+      }
+    });
+
+    // INSTALL APP
+    section.querySelector("#installAppBtn").addEventListener("click", async () => {
+      if (!deferredInstallPrompt) {
+        setStatus(
+          "Browser menu se Install App ya Add to Home Screen chunein."
+        );
+        return;
+      }
+
+      deferredInstallPrompt.prompt();
+
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (error) {
+        console.error("Install prompt error:", error);
+      }
+
+      deferredInstallPrompt = null;
+    });
+
+    refreshPlaylistSelect();
+  }
+
+  // PWA INSTALL PROMPT
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    setStatus("PRAFUL MUSIC WEB install ho gaya!");
+  });
 
   // SEARCH FORM
   form.addEventListener("submit", event => {
@@ -910,12 +1241,16 @@
     `;
 
     const features = document.getElementById("extraMusicFeatures");
-    if (features) features.insertAdjacentElement("afterend", section);
+    if (features) {
+      features.insertAdjacentElement("afterend", section);
+    }
   }
 
+  // START WEBSITE
   player.hidden = true;
 
   addFeatureControls();
+  addNewFeatures();
   addTopTenSection();
   renderLibraries();
   loadYouTubeAPI();

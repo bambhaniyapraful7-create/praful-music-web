@@ -681,6 +681,7 @@
     }
   }
 
+ 
   // MAIN MUSIC FEATURES
   function addFeatureControls() {
     const playerSection = document.querySelector(".player-section");
@@ -696,22 +697,15 @@
     panel.innerHTML = `
       <div class="section-heading">
         <div>
-          <p class="eyebrow">MORE MUSIC TOOLS</p>
-          <h2>MUSIC FEATURES</h2>
+          <p class="eyebrow">PRAFUL MUSIC PLAYER</p>
+          <h2>🎵 MUSIC CONTROL</h2>
         </div>
       </div>
 
+      <!-- TOP: ONLY RADIO AND NEXT -->
       <div class="card-buttons feature-buttons">
-        <button type="button" id="trendingBtn">🔥 TRENDING SONGS</button>
-        <button type="button" id="smartPlaylistBtn">✨ SMART PLAYLIST</button>
-        <button type="button" id="lyricsBtn">🎤 FIND LYRICS</button>
-      </div>
-
-      <div class="card-buttons feature-buttons">
-        <button type="button" id="shuffleBtn">🔀 SHUFFLE: OFF</button>
-        <button type="button" id="repeatBtn">🔁 REPEAT: OFF</button>
         <button type="button" id="radioBtn">📻 RADIO: OFF</button>
-        <button type="button" id="nextBtn">⏭ NEXT SONG</button>
+        <button type="button" id="nextBtn">⏭ NEXT PLAY</button>
       </div>
 
       <div id="smartPlaylistResults" class="results empty-library">
@@ -732,8 +726,24 @@
         <p id="sleepTimerStatus" role="status">Timer off.</p>
       </div>
 
+      <!-- ALL OTHER BUTTONS AT THE END -->
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MORE CONTROLS</p>
+          <h2>MORE MUSIC FEATURES</h2>
+        </div>
+      </div>
+
+      <div class="card-buttons feature-buttons">
+        <button type="button" id="trendingBtn">🔥 TRENDING SONGS</button>
+        <button type="button" id="smartPlaylistBtn">✨ SMART PLAYLIST</button>
+        <button type="button" id="lyricsBtn">🎤 FIND LYRICS</button>
+        <button type="button" id="shuffleBtn">🔀 SHUFFLE: OFF</button>
+        <button type="button" id="repeatBtn">🔁 REPEAT: OFF</button>
+      </div>
+
       <p class="feature-note">
-        Live synced lyrics aur audio equalizer YouTube embedded player mein supported nahi hain.
+        Gaana khatam hone par queue ka agla gaana automatically play hoga.
       </p>
     `;
 
@@ -766,13 +776,13 @@
         document.getElementById("smartPlaylistResults"),
         unique,
         "history",
-        "Smart Playlist banane ke liye pehle kuch gaane play ya favorite karein."
+        "Smart Playlist banane ke liye pehle kuch gaane play karein."
       );
 
       setStatus(
         unique.length
           ? `Smart Playlist ready: ${unique.length} gaane.`
-          : "Smart Playlist ke liye pehle gaane play ya favourite karein."
+          : "Pehle kuch gaane play ya favourite karein."
       );
     });
 
@@ -818,19 +828,19 @@
       updateMusicButtons();
 
       if (radioMode) {
-        if (!playbackQueue.length) loadRadioSongs();
-        setStatus("Radio Mode ON.");
+        loadRadioSongs();
       } else {
         setStatus("Radio Mode OFF.");
       }
     });
 
-    // NEXT SONG
+    // NEXT PLAY
     document.getElementById("nextBtn").addEventListener("click", () => {
       if (!playbackQueue.length) {
         setStatus("Pehle koi gaana play karein.");
         return;
       }
+
       playNextSong();
     });
 
@@ -876,6 +886,7 @@
       }, minutes * 60 * 1000);
     });
   }
+
 
   // =====================================
   // FIVE NEW FEATURES

@@ -6,7 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d25">
   <meta name="description" content="PRAFUL MUSIC WEB - Search and play your favourite songs on YouTube.">
+
   <title>PRAFUL BAMBHANIYA KI MUSIC WEB</title>
+
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
 
@@ -14,186 +16,302 @@
     .theme-picker {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin: 12px 0;
+      margin: 15px 0;
     }
 
     .theme-picker label {
+      font-size: 20px;
       font-weight: bold;
     }
 
     #themeSelect {
-      padding: 10px 14px;
-      border-radius: 10px;
+      padding: 10px 15px;
+      border-radius: 12px;
       border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
       font-size: 15px;
       cursor: pointer;
     }
+
+    #themeSelect option {
+      background: #160d25;
+      color: white;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid #ff4f91;
+      outline-offset: 3px;
+    }
+
+    .chips button {
+      border-radius: 30px;
+    }
+
+    .player-wrap {
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    #player {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+
+    #playerPlaceholder {
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 12px;
+    }
   </style>
 </head>
+
 <body>
 
+  <!-- HEADER -->
   <header class="hero">
+
     <div class="hero-top">
       <div class="brand">
         <span class="brand-icon">♫</span>
         <span>PRAFUL MUSIC</span>
       </div>
+
       <span class="online-status">● ONLINE</span>
     </div>
 
+    <!-- THEME SELECTOR -->
     <div class="theme-picker">
-      <label for="themeSelect">🎨 CHOOSE THEME:</label>
-      <select id="themeSelect">
-        <option value="pink-red">Pink Red</option>
-        <option value="blue">Blue</option>
-        <option value="green">Green</option>
-        <option value="purple">Purple</option>
-        <option value="gold">Gold</option>
-        <option value="light">Light</option>
+      <label for="themeSelect">🎨</label>
+
+      <select id="themeSelect" aria-label="Choose website theme">
+        <option value="pink-red">🌸 Pink Red</option>
+        <option value="blue">💙 Blue</option>
+        <option value="green">💚 Green</option>
+        <option value="purple">💜 Purple</option>
+        <option value="gold">⭐ Gold</option>
+        <option value="light">☀️ Light</option>
       </select>
     </div>
 
     <div class="hero-content">
       <p class="eyebrow">WELCOME TO YOUR MUSIC WORLD</p>
-      <h1>PRAFUL BAMBHANIYA<br><span>KI MUSIC WEB</span></h1>
+
+      <h1>
+        PRAFUL BAMBHANIYA
+        <br>
+        <span>KI MUSIC WEB</span>
+      </h1>
+
       <p>Apne favourite gaane search karein aur YouTube par sunein.</p>
     </div>
+
   </header>
 
+  <!-- MAIN CONTENT -->
   <main>
 
+    <!-- SEARCH -->
     <section class="search-panel">
+
       <h2>♫ FIND YOUR MUSIC</h2>
 
       <form id="searchForm">
+
         <input
           id="searchInput"
           type="search"
-          placeholder="Song ya singer ka naam likhein..."
+          placeholder="🎵 Song ya singer ka naam likhein..."
           autocomplete="off"
           required
         >
-        <button type="submit">SEARCH</button>
+
+        <button type="submit" aria-label="Search" title="Search">
+          🔍
+        </button>
+
       </form>
 
+      <!-- MUSIC CATEGORIES -->
       <div class="chips">
-        <button type="button" data-query="latest Bollywood songs 2026">New Bollywood</button>
-        <button type="button" data-query="old Hindi songs classics">Old Classics</button>
-        <button type="button" data-query="Kishore Kumar songs">Kishore Kumar</button>
-        <button type="button" data-query="Arijit Singh songs">Arijit Singh</button>
-        <button type="button" data-query="Lata Mangeshkar songs">Lata Mangeshkar</button>
-        <button type="button" data-query="Hindi romantic songs">Romantic</button>
+
+        <button type="button" data-query="latest Bollywood songs 2026">🆕</button>
+        <button type="button" data-query="old Hindi songs classics">🎞️</button>
+        <button type="button" data-query="Kishore Kumar songs">🎤</button>
+        <button type="button" data-query="Arijit Singh songs">🎧</button>
+        <button type="button" data-query="Lata Mangeshkar songs">🎼</button>
+        <button type="button" data-query="Hindi romantic songs">❤️</button>
+
       </div>
 
-      <p id="status" role="status">Gaana search karne ke liye upar likhein.</p>
+      <p id="status" role="status" aria-live="polite">
+        Gaana search karne ke liye upar likhein.
+      </p>
+
     </section>
 
+    <!-- PLAYER -->
     <section class="player-section">
+
       <div class="section-heading">
+
         <div>
           <p class="eyebrow">ENJOY YOUR MUSIC</p>
           <h2>NOW PLAYING</h2>
         </div>
+
         <span class="playing-label">♫ PLAYER</span>
+
       </div>
 
       <div class="player-wrap">
+
         <div id="playerPlaceholder">
+
           <div class="big-music-icon">♫</div>
+
           <p>Search result mein PLAY dabayein.</p>
+
           <span>Aapka music yahan chalega</span>
+
         </div>
 
         <iframe
           id="player"
           title="YouTube music player"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
+          allowfullscreen>
+        </iframe>
+
       </div>
+
     </section>
 
+    <!-- SEARCH RESULTS -->
     <section class="results-section">
+
       <div class="section-heading">
         <div>
           <p class="eyebrow">DISCOVER MUSIC</p>
-          <h2>SEARCH RESULTS</h2>
+          <h2>🔍 SEARCH RESULTS</h2>
         </div>
       </div>
+
       <div id="results" class="results"></div>
+
     </section>
 
+    <!-- PLAYLIST -->
     <section class="library-section">
+
       <div class="section-heading">
         <div>
           <p class="eyebrow">YOUR COLLECTION</p>
-          <h2>MY PLAYLIST</h2>
+          <h2>📂 MY PLAYLIST</h2>
         </div>
       </div>
+
       <div id="playlistResults" class="results empty-library">
         Your playlist will appear here.
       </div>
+
     </section>
 
+    <!-- FAVOURITES -->
     <section class="library-section">
+
       <div class="section-heading">
         <div>
           <p class="eyebrow">YOUR FAVOURITES</p>
-          <h2>FAVOURITE SONGS ♥</h2>
+          <h2>❤️ FAVOURITE SONGS</h2>
         </div>
       </div>
+
       <div id="favoriteResults" class="results empty-library">
         Your favourite songs will appear here.
       </div>
+
     </section>
 
+    <!-- RECENTLY PLAYED -->
     <section class="library-section">
+
       <div class="section-heading">
         <div>
           <p class="eyebrow">LISTEN AGAIN</p>
-          <h2>RECENTLY PLAYED</h2>
+          <h2>🕘 RECENTLY PLAYED</h2>
         </div>
       </div>
+
       <div id="historyResults" class="results empty-library">
         Recently played songs will appear here.
       </div>
+
     </section>
 
   </main>
 
+  <!-- FOOTER -->
   <footer>
+
     <p>♫ PRAFUL BAMBHANIYA KI MUSIC WEB</p>
+
     <span>Made with ♥ for music lovers</span>
+
   </footer>
 
+  <!-- CONFIGURATION -->
   <script src="config.js"></script>
+
+  <!-- MAIN APP -->
   <script src="app.js"></script>
 
+  <!-- THEME SYSTEM -->
   <script>
     (() => {
       const themeSelect = document.getElementById("themeSelect");
-      const savedTheme = localStorage.getItem("praful_music_theme") || "pink-red";
+
+      const savedTheme =
+        localStorage.getItem("praful_music_theme") || "pink-red";
 
       document.body.dataset.theme = savedTheme;
       themeSelect.value = savedTheme;
 
       themeSelect.addEventListener("change", () => {
         document.body.dataset.theme = themeSelect.value;
-        localStorage.setItem("praful_music_theme", themeSelect.value);
+
+        localStorage.setItem(
+          "praful_music_theme",
+          themeSelect.value
+        );
       });
     })();
   </script>
-  
+
+  <!-- SERVICE WORKER -->
   <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.error("Service Worker Error:", error));
-  });
-}
-</script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => {
+            console.error("Service Worker Error:", error);
+          });
+      });
+    }
+  </script>
 
 </body>
 </html>

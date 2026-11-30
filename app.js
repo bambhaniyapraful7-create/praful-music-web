@@ -30,9 +30,28 @@
   let currentResults = [];
   let sleepTimerId = null;
 
+  // RECENTLY PLAYED: 24 GHANTE BAAD AUTO DELETE
   function loadData(storageKey) {
     try {
-      return JSON.parse(localStorage.getItem(storageKey)) || [];
+      const data = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+      if (storageKey === STORAGE.history) {
+        const now = Date.now();
+
+        const recentSongs = data.filter(song =>
+          song.playedAt &&
+          now - song.playedAt < 24 * 60 * 60 * 1000
+        );
+
+        localStorage.setItem(
+          storageKey,
+          JSON.stringify(recentSongs)
+        );
+
+        return recentSongs;
+      }
+
+      return data;
     } catch {
       return [];
     }
@@ -68,8 +87,16 @@
     });
 
     let history = loadData(STORAGE.history);
-    history = history.filter(item => item.videoId !== song.videoId);
-    history.unshift(song);
+
+    history = history.filter(
+      item => item.videoId !== song.videoId
+    );
+
+    history.unshift({
+      ...song,
+      playedAt: Date.now()
+    });
+
     saveData(STORAGE.history, history.slice(0, 30));
 
     renderLibraries();
@@ -85,6 +112,7 @@
 
     playlist.unshift(song);
     saveData(STORAGE.playlist, playlist);
+
     setStatus("Gaana Playlist mein add ho gaya!");
     renderLibraries();
   }
@@ -100,6 +128,7 @@
       favorites = favorites.filter(
         item => item.videoId !== song.videoId
       );
+
       setStatus("Favorite se gaana hata diya.");
     } else {
       favorites.unshift(song);
@@ -107,6 +136,7 @@
     }
 
     saveData(STORAGE.favorites, favorites);
+
     renderLibraries();
     renderSearchResults(currentResults);
   }
@@ -117,6 +147,7 @@
     );
 
     saveData(storageKey, updated);
+
     renderLibraries();
     renderSearchResults(currentResults);
   }
@@ -146,13 +177,18 @@
     play.type = "button";
     play.textContent = "▶ PLAY";
     play.addEventListener("click", () => playSong(song));
+
     buttons.appendChild(play);
 
     if (type === "search") {
       const playlistButton = document.createElement("button");
       playlistButton.type = "button";
       playlistButton.textContent = "+ Playlist";
-      playlistButton.addEventListener("click", () => addToPlaylist(song));
+
+      playlistButton.addEventListener(
+        "click",
+        () => addToPlaylist(song)
+      );
 
       const favoriteButton = document.createElement("button");
       favoriteButton.type = "button";
@@ -161,20 +197,30 @@
         const saved = loadData(STORAGE.favorites).some(
           item => item.videoId === song.videoId
         );
-        favoriteButton.textContent = saved ? "♥ Saved" : "♡ Favorite";
+
+        favoriteButton.textContent = saved
+          ? "♥ Saved"
+          : "♡ Favorite";
       }
 
       updateFavoriteText();
-      favoriteButton.addEventListener("click", () => toggleFavorite(song));
+
+      favoriteButton.addEventListener(
+        "click",
+        () => toggleFavorite(song)
+      );
 
       buttons.append(playlistButton, favoriteButton);
+
     } else if (type === "playlist" || type === "favorites") {
       const removeButton = document.createElement("button");
       removeButton.type = "button";
       removeButton.textContent = "हटाएँ";
 
       const storageKey =
-        type === "playlist" ? STORAGE.playlist : STORAGE.favorites;
+        type === "playlist"
+          ? STORAGE.playlist
+          : STORAGE.favorites;
 
       removeButton.addEventListener("click", () =>
         removeSong(storageKey, song.videoId)
@@ -193,7 +239,8 @@
     results.replaceChildren();
 
     if (!songs.length) {
-      results.textContent = "Koi result nahi mila. Dusra naam search karein.";
+      results.textContent =
+        "Koi result nahi mila. Dusra naam search karein.";
       return;
     }
 
@@ -211,6 +258,7 @@
       const empty = document.createElement("p");
       empty.className = "empty-library";
       empty.textContent = message;
+
       container.appendChild(empty);
       return;
     }
@@ -274,7 +322,9 @@
     results.replaceChildren();
 
     try {
-      const url = new URL("https://www.googleapis.com/youtube/v3/search");
+      const url = new URL(
+        "https://www.googleapis.com/youtube/v3/search"
+      );
 
       url.search = new URLSearchParams({
         part: "snippet",
@@ -290,7 +340,9 @@
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error?.message || "Search failed");
+        throw new Error(
+          data.error?.message || "Search failed"
+        );
       }
 
       const videoIds = (data.items || [])
@@ -318,7 +370,9 @@
       const detailsData = await detailsResponse.json();
 
       if (!detailsResponse.ok) {
-        throw new Error(detailsData.error?.message || "Duration check failed");
+        throw new Error(
+          detailsData.error?.message || "Duration check failed"
+        );
       }
 
       const durationMap = new Map(
@@ -353,6 +407,7 @@
 
     } catch (error) {
       console.error("YouTube API error:", error);
+
       setStatus(
         "Error: " + error.message +
         ". API key, YouTube Data API v3 aur quota check karein."
@@ -360,10 +415,14 @@
     }
   }
 
-  // Extra Music Features
+  // EXTRA MUSIC FEATURES
   function addFeatureControls() {
     const playerSection = document.querySelector(".player-section");
-    if (!playerSection || document.getElementById("extraMusicFeatures")) return;
+
+    if (
+      !playerSection ||
+      document.getElementById("extraMusicFeatures")
+    ) return;
 
     const panel = document.createElement("div");
     panel.id = "extraMusicFeatures";
@@ -378,9 +437,17 @@
       </div>
 
       <div class="card-buttons feature-buttons">
-        <button type="button" id="trendingBtn">🔥 TRENDING SONGS</button>
-        <button type="button" id="smartPlaylistBtn">✨ SMART PLAYLIST</button>
-        <button type="button" id="lyricsBtn">🎤 FIND LYRICS</button>
+        <button type="button" id="trendingBtn">
+          🔥 TRENDING SONGS
+        </button>
+
+        <button type="button" id="smartPlaylistBtn">
+          ✨ SMART PLAYLIST
+        </button>
+
+        <button type="button" id="lyricsBtn">
+          🎤 FIND LYRICS
+        </button>
       </div>
 
       <div id="smartPlaylistResults" class="results empty-library">
@@ -399,8 +466,13 @@
           <option value="60">60 minutes</option>
         </select>
 
-        <button type="button" id="setSleepTimerBtn">SET TIMER</button>
-        <p id="sleepTimerStatus" role="status">Timer off.</p>
+        <button type="button" id="setSleepTimerBtn">
+          SET TIMER
+        </button>
+
+        <p id="sleepTimerStatus" role="status">
+          Timer off.
+        </p>
       </div>
 
       <p class="feature-note">
@@ -410,114 +482,134 @@
 
     playerSection.insertAdjacentElement("afterend", panel);
 
-    // Trending Songs
-    document.getElementById("trendingBtn").addEventListener("click", () => {
-      input.value = "trending Hindi songs 2026";
-      searchSongs(input.value);
-    });
+    // TRENDING SONGS
+    document.getElementById("trendingBtn")
+      .addEventListener("click", () => {
+        input.value = "trending Hindi songs 2026";
+        searchSongs(input.value);
+      });
 
-    // Smart Playlist
-    document.getElementById("smartPlaylistBtn").addEventListener("click", () => {
-      const combined = [
-        ...loadData(STORAGE.history),
-        ...loadData(STORAGE.favorites),
-        ...loadData(STORAGE.playlist)
-      ];
+    // SMART PLAYLIST
+    document.getElementById("smartPlaylistBtn")
+      .addEventListener("click", () => {
+        const combined = [
+          ...loadData(STORAGE.history),
+          ...loadData(STORAGE.favorites),
+          ...loadData(STORAGE.playlist)
+        ];
 
-      const unique = [];
-      const seen = new Set();
+        const unique = [];
+        const seen = new Set();
 
-      for (const song of combined) {
-        if (song && song.videoId && !seen.has(song.videoId)) {
-          seen.add(song.videoId);
-          unique.push(song);
-        }
-      }
-
-      renderLibrary(
-        document.getElementById("smartPlaylistResults"),
-        unique,
-        "history",
-        "Smart Playlist banane ke liye pehle kuch gaane play ya favorite karein."
-      );
-
-      setStatus(
-        unique.length
-          ? `Smart Playlist ready: ${unique.length} gaane. Yeh aapki history aur favourites se bani hai.`
-          : "Smart Playlist ke liye pehle gaane play ya favourite karein."
-      );
-
-      document.getElementById("smartPlaylistResults")
-        ?.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-
-    // Lyrics Search
-    document.getElementById("lyricsBtn").addEventListener("click", () => {
-      const current = loadData(STORAGE.history)[0] || currentResults[0];
-
-      if (!current) {
-        setStatus("Pehle koi gaana play ya search karein, phir lyrics dhoondhein.");
-        return;
-      }
-
-      const query = encodeURIComponent(
-        `${current.title} ${current.channel} lyrics`
-      );
-
-      window.open(
-        `https://www.youtube.com/results?search_query=${query}`,
-        "_blank",
-        "noopener"
-      );
-
-      setStatus("Lyrics ke liye YouTube search khol diya. Live synchronized lyrics available nahi hain.");
-    });
-
-    // Sleep Timer
-    document.getElementById("setSleepTimerBtn").addEventListener("click", () => {
-      if (sleepTimerId) {
-        clearTimeout(sleepTimerId);
-        sleepTimerId = null;
-      }
-
-      const minutes = Number(
-        document.getElementById("sleepTimerSelect").value
-      );
-
-      const timerStatus = document.getElementById("sleepTimerStatus");
-
-      if (!minutes) {
-        timerStatus.textContent = "Timer off.";
-        return;
-      }
-
-      timerStatus.textContent =
-        `Music ${minutes} minute baad band ho jayega.`;
-
-      sleepTimerId = setTimeout(() => {
-        player.src = "";
-        player.hidden = true;
-        player.style.display = "none";
-
-        if (placeholder) {
-          placeholder.hidden = false;
-          placeholder.style.display = "";
+        for (const song of combined) {
+          if (
+            song &&
+            song.videoId &&
+            !seen.has(song.videoId)
+          ) {
+            seen.add(song.videoId);
+            unique.push(song);
+          }
         }
 
-        timerStatus.textContent = "Sleep Timer: music stopped.";
-        setStatus("Sleep Timer ne music band kar diya.");
-        sleepTimerId = null;
-      }, minutes * 60 * 1000);
-    });
+        renderLibrary(
+          document.getElementById("smartPlaylistResults"),
+          unique,
+          "history",
+          "Smart Playlist banane ke liye pehle kuch gaane play ya favorite karein."
+        );
+
+        setStatus(
+          unique.length
+            ? `Smart Playlist ready: ${unique.length} gaane. Yeh aapki history aur favourites se bani hai.`
+            : "Smart Playlist ke liye pehle gaane play ya favourite karein."
+        );
+
+        document.getElementById("smartPlaylistResults")
+          ?.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+          });
+      });
+
+    // LYRICS SEARCH
+    document.getElementById("lyricsBtn")
+      .addEventListener("click", () => {
+        const current =
+          loadData(STORAGE.history)[0] || currentResults[0];
+
+        if (!current) {
+          setStatus(
+            "Pehle koi gaana play ya search karein, phir lyrics dhoondhein."
+          );
+          return;
+        }
+
+        const query = encodeURIComponent(
+          `${current.title} ${current.channel} lyrics`
+        );
+
+        window.open(
+          `https://www.youtube.com/results?search_query=${query}`,
+          "_blank",
+          "noopener"
+        );
+
+        setStatus(
+          "Lyrics ke liye YouTube search khol diya. Live synchronized lyrics available nahi hain."
+        );
+      });
+
+    // SLEEP TIMER
+    document.getElementById("setSleepTimerBtn")
+      .addEventListener("click", () => {
+        if (sleepTimerId) {
+          clearTimeout(sleepTimerId);
+          sleepTimerId = null;
+        }
+
+        const minutes = Number(
+          document.getElementById("sleepTimerSelect").value
+        );
+
+        const timerStatus =
+          document.getElementById("sleepTimerStatus");
+
+        if (!minutes) {
+          timerStatus.textContent = "Timer off.";
+          return;
+        }
+
+        timerStatus.textContent =
+          `Music ${minutes} minute baad band ho jayega.`;
+
+        sleepTimerId = setTimeout(() => {
+          player.src = "";
+          player.hidden = true;
+          player.style.display = "none";
+
+          if (placeholder) {
+            placeholder.hidden = false;
+            placeholder.style.display = "";
+          }
+
+          timerStatus.textContent =
+            "Sleep Timer: music stopped.";
+
+          setStatus("Sleep Timer ne music band kar diya.");
+          sleepTimerId = null;
+
+        }, minutes * 60 * 1000);
+      });
   }
 
-  // Search Form
+  // SEARCH FORM
   form.addEventListener("submit", event => {
     event.preventDefault();
     searchSongs(input.value);
   });
 
-  // Search Chips
+  // SEARCH CHIPS
   document.querySelectorAll("[data-query]").forEach(button => {
     button.addEventListener("click", () => {
       input.value = button.dataset.query || "";
@@ -526,8 +618,16 @@
   });
 
   player.hidden = true;
+
   addFeatureControls();
   renderLibraries();
 
+  // HAR 1 MINUTE MEIN EXPIRED HISTORY CHECK
+  setInterval(() => {
+    loadData(STORAGE.history);
+    renderLibraries();
+  }, 60 * 1000);
+
   setStatus("Gaana search karne ke liye upar likhein.");
+
 })();

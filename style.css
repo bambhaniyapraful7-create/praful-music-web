@@ -784,3 +784,18 @@ footer span {
     padding: 14px;
   }
 }
+
+/* BUTTON ICON DESIGN */
+button {
+  min-width: 45px;
+  min-height: 45px;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.08);
+}

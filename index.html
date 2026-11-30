@@ -1,44 +1,140 @@
+
 <!doctype html>
 <html lang="hi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d25">
+  <meta name="description" content="PRAFUL MUSIC WEB - Search and play your favourite songs on YouTube.">
   <title>PRAFUL BAMBHANIYA KI MUSIC WEB</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <header class="hero">
-    <p class="eyebrow">WELCOME TO</p>
-    <h1>PRAFUL BAMBHANIYA<br><span>KI MUSIC WEB</span></h1>
-    <p>Apne pasand ke gaane YouTube par search karein aur isi website par sunein.</p>
+    <div class="hero-top">
+      <div class="brand">
+        <span class="brand-icon">♫</span>
+        <span>PRAFUL MUSIC</span>
+      </div>
+      <span class="online-status">● ONLINE</span>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow">WELCOME TO YOUR MUSIC WORLD</p>
+      <h1>PRAFUL BAMBHANIYA<br><span>KI MUSIC WEB</span></h1>
+      <p>Apne favourite gaane search karein aur YouTube par sunein.</p>
+    </div>
   </header>
+
   <main>
+
     <section class="search-panel">
+      <h2>♫ FIND YOUR MUSIC</h2>
+
       <form id="searchForm">
-        <input id="searchInput" type="search" placeholder="Song ya singer ka naam likhein..." required>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Song ya singer ka naam likhein..."
+          autocomplete="off"
+          required
+        >
         <button type="submit">SEARCH</button>
       </form>
+
       <div class="chips">
-        <button data-query="latest Bollywood songs 2026">New Bollywood</button>
-        <button data-query="old Hindi songs classics">Old Classics</button>
-        <button data-query="Kishore Kumar songs">Kishore Kumar</button>
-        <button data-query="Arijit Singh songs">Arijit Singh</button>
-        <button data-query="Lata Mangeshkar songs">Lata Mangeshkar</button>
+        <button type="button" data-query="latest Bollywood songs 2026">New Bollywood</button>
+        <button type="button" data-query="old Hindi songs classics">Old Classics</button>
+        <button type="button" data-query="Kishore Kumar songs">Kishore Kumar</button>
+        <button type="button" data-query="Arijit Singh songs">Arijit Singh</button>
+        <button type="button" data-query="Lata Mangeshkar songs">Lata Mangeshkar</button>
+        <button type="button" data-query="Hindi romantic songs">Romantic</button>
       </div>
+
       <p id="status" role="status">Gaana search karne ke liye upar likhein.</p>
     </section>
+
     <section class="player-section">
-      <h2>NOW PLAYING</h2>
-      <div class="player-wrap"><div id="playerPlaceholder">Search result mein PLAY dabayein. Video yahan chalega.</div><iframe id="player" title="YouTube music player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ENJOY YOUR MUSIC</p>
+          <h2>NOW PLAYING</h2>
+        </div>
+        <span class="playing-label">♫ PLAYER</span>
+      </div>
+
+      <div class="player-wrap">
+        <div id="playerPlaceholder">
+          <div class="big-music-icon">♫</div>
+          <p>Search result mein PLAY dabayein.</p>
+          <span>Aapka music yahan chalega</span>
+        </div>
+
+        <iframe
+          id="player"
+          title="YouTube music player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
     </section>
-    <section>
-      <h2>SEARCH RESULTS</h2>
+
+    <section class="results-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DISCOVER MUSIC</p>
+          <h2>SEARCH RESULTS</h2>
+        </div>
+      </div>
       <div id="results" class="results"></div>
     </section>
+
+    <section class="library-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR COLLECTION</p>
+          <h2>MY PLAYLIST</h2>
+        </div>
+      </div>
+      <div id="playlistResults" class="results empty-library">
+        Your playlist will appear here.
+      </div>
+    </section>
+
+    <section class="library-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR FAVOURITES</p>
+          <h2>FAVOURITE SONGS ♥</h2>
+        </div>
+      </div>
+      <div id="favoriteResults" class="results empty-library">
+        Your favourite songs will appear here.
+      </div>
+    </section>
+
+    <section class="library-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LISTEN AGAIN</p>
+          <h2>RECENTLY PLAYED</h2>
+        </div>
+      </div>
+      <div id="historyResults" class="results empty-library">
+        Recently played songs will appear here.
+      </div>
+    </section>
+
   </main>
-  <footer>© PRAFUL BAMBHANIYA KI MUSIC WEB</footer>
+
+  <footer>
+    <p>♫ PRAFUL BAMBHANIYA KI MUSIC WEB</p>
+    <span>Made with ♥ for music lovers</span>
+  </footer>
+
   <script src="config.js"></script>
   <script src="app.js"></script>
+
 </body>
 </html>

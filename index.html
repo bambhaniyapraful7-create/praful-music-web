@@ -8,6 +8,28 @@
   <meta name="description" content="PRAFUL MUSIC WEB - Search and play your favourite songs on YouTube.">
   <title>PRAFUL BAMBHANIYA KI MUSIC WEB</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .theme-picker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .theme-picker label {
+      font-weight: bold;
+    }
+
+    #themeSelect {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid currentColor;
+      font-size: 15px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
 
@@ -18,6 +40,18 @@
         <span>PRAFUL MUSIC</span>
       </div>
       <span class="online-status">● ONLINE</span>
+    </div>
+
+    <div class="theme-picker">
+      <label for="themeSelect">🎨 CHOOSE THEME:</label>
+      <select id="themeSelect">
+        <option value="pink-red">Pink Red</option>
+        <option value="blue">Blue</option>
+        <option value="green">Green</option>
+        <option value="purple">Purple</option>
+        <option value="gold">Gold</option>
+        <option value="light">Light</option>
+      </select>
     </div>
 
     <div class="hero-content">
@@ -135,6 +169,21 @@
 
   <script src="config.js"></script>
   <script src="app.js"></script>
+
+  <script>
+    (() => {
+      const themeSelect = document.getElementById("themeSelect");
+      const savedTheme = localStorage.getItem("praful_music_theme") || "pink-red";
+
+      document.body.dataset.theme = savedTheme;
+      themeSelect.value = savedTheme;
+
+      themeSelect.addEventListener("change", () => {
+        document.body.dataset.theme = themeSelect.value;
+        localStorage.setItem("praful_music_theme", themeSelect.value);
+      });
+    })();
+  </script>
 
 </body>
 </html>

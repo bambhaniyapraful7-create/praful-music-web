@@ -1,28 +1,32 @@
 
-/* =====================================
-   PRAFUL MUSIC WEB - COMPLETE CSS
-   6 DIFFERENT THEMES
-===================================== */
+/* =========================================
+   PRAFUL MUSIC WEB
+   PREMIUM COMPLETE CSS
+   6 THEMES + RESPONSIVE DESIGN
+========================================= */
 
-/* DEFAULT THEME - PINK RED */
+/* ---------- DEFAULT: PINK RED ---------- */
+
 :root {
-  --bg: #16070d;
+  --bg: #10060d;
   --glow: #68152d;
-  --panel: #300a19;
+  --panel: #210d19;
   --panel2: #351020;
-  --card: #351020;
-  --input: #190811;
+  --card: #29111e;
+  --input: #160811;
   --chip: #481326;
-  --line: rgba(255,105,145,.3);
+  --line: rgba(255,105,145,.28);
   --text: #fff5f7;
-  --muted: #e0aab9;
+  --muted: #d9a9b8;
   --accent: #ff315f;
   --pink: #ff8fb1;
   --button-text: #ffffff;
+  --shadow: rgba(0,0,0,.30);
   color-scheme: dark;
 }
 
-/* BLUE THEME */
+/* ---------- BLUE ---------- */
+
 body[data-theme="blue"] {
   --bg: #061326;
   --glow: #123e75;
@@ -39,7 +43,8 @@ body[data-theme="blue"] {
   --button-text: #04172b;
 }
 
-/* GREEN THEME */
+/* ---------- GREEN ---------- */
+
 body[data-theme="green"] {
   --bg: #07170e;
   --glow: #14552d;
@@ -56,7 +61,8 @@ body[data-theme="green"] {
   --button-text: #062414;
 }
 
-/* PURPLE THEME */
+/* ---------- PURPLE ---------- */
+
 body[data-theme="purple"] {
   --bg: #100820;
   --glow: #482078;
@@ -73,7 +79,8 @@ body[data-theme="purple"] {
   --button-text: #230b38;
 }
 
-/* GOLD THEME */
+/* ---------- GOLD ---------- */
+
 body[data-theme="gold"] {
   --bg: #1b1305;
   --glow: #72500e;
@@ -90,7 +97,8 @@ body[data-theme="gold"] {
   --button-text: #302004;
 }
 
-/* LIGHT THEME */
+/* ---------- LIGHT ---------- */
+
 body[data-theme="light"] {
   --bg: #f2f4fa;
   --glow: #dce5ff;
@@ -105,44 +113,89 @@ body[data-theme="light"] {
   --accent: #7541c8;
   --pink: #d34d91;
   --button-text: #ffffff;
+  --shadow: rgba(50,30,80,.10);
   color-scheme: light;
 }
 
-/* BASIC RESET */
+/* ---------- RESET ---------- */
+
 * {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: var(--accent) var(--bg);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: hidden;
   background:
-    radial-gradient(ellipse at top,var(--glow) 0,transparent 55%),
+    radial-gradient(ellipse at top, var(--glow), transparent 55%),
     var(--bg);
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
-  transition: background .3s,color .3s;
+  transition: background .3s, color .3s;
 }
 
-/* HEADER */
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: transform .2s, filter .2s, box-shadow .2s;
+}
+
+button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
+
+/* ---------- HEADER ---------- */
+
 .hero {
-  width: min(100% - 32px,1100px);
-  margin: 28px auto;
-  padding: 25px clamp(20px,5vw,55px) 65px;
+  width: min(100% - 32px, 1100px);
+  margin: 25px auto;
+  padding: 25px clamp(20px, 5vw, 55px) 60px;
   border: 1px solid var(--line);
   border-radius: 30px;
-  background: linear-gradient(135deg,var(--panel2),var(--bg) 65%,var(--glow));
-  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  background:
+    linear-gradient(135deg, var(--panel2), var(--bg) 65%, var(--glow));
+  box-shadow: 0 20px 60px var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "♫";
+  position: absolute;
+  right: 5%;
+  bottom: -70px;
+  font-size: 260px;
+  opacity: .035;
+  pointer-events: none;
 }
 
 .hero-top {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 15px;
 }
 
@@ -157,43 +210,47 @@ body {
 .brand-icon {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: linear-gradient(135deg,var(--accent),var(--pink));
+  width: 45px;
+  height: 45px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--pink));
   color: var(--button-text);
-  font-size: 25px;
+  font-size: 27px;
+  box-shadow: 0 5px 20px var(--line);
 }
 
 .online-status {
   color: #38d98b;
   font-size: .8rem;
-  font-weight: 800;
+  font-weight: 900;
 }
 
-/* THEME SELECTOR */
+/* ---------- THEME SELECTOR ---------- */
+
 .theme-picker {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 12px;
   flex-wrap: wrap;
   margin: 20px 0;
   color: var(--text);
 }
 
 .theme-picker label {
+  font-size: 22px;
   font-weight: 900;
 }
 
 #themeSelect {
-  padding: 11px 15px;
+  padding: 12px 17px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 13px;
   background: var(--card);
   color: var(--text);
   font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
-  outline: none;
 }
 
 #themeSelect option {
@@ -201,22 +258,25 @@ body {
   color: var(--text);
 }
 
-/* HERO TEXT */
+/* ---------- HERO TEXT ---------- */
+
 .hero-content {
-  margin-top: 65px;
+  margin-top: 60px;
   text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
 .eyebrow {
   color: var(--pink);
   font-size: .76rem;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: .18em;
 }
 
 .hero h1 {
   margin: 18px 0;
-  font-size: clamp(2rem,7vw,4.5rem);
+  font-size: clamp(2rem, 7vw, 4.5rem);
   line-height: 1.13;
   font-weight: 950;
   letter-spacing: -.035em;
@@ -224,6 +284,7 @@ body {
 
 .hero h1 span {
   color: var(--accent);
+  text-shadow: 0 0 25px var(--line);
 }
 
 .hero-content > p:last-child {
@@ -231,23 +292,53 @@ body {
   line-height: 1.7;
 }
 
-/* MAIN CONTENT */
+/* ---------- MAIN ---------- */
+
 main {
-  width: min(100% - 32px,1000px);
+  width: min(100% - 32px, 1000px);
   margin: auto;
 }
 
-/* SECTIONS */
+/* ---------- ALL SECTIONS ---------- */
+
 .search-panel,
 .player-section,
 .results-section,
 .library-section {
   margin: 22px 0;
-  padding: clamp(20px,4vw,32px);
+  padding: clamp(20px, 4vw, 32px);
   border: 1px solid var(--line);
   border-radius: 24px;
   background: var(--panel);
-  box-shadow: 0 12px 38px rgba(0,0,0,.18);
+  box-shadow: 0 12px 38px var(--shadow);
+  position: relative;
+}
+
+.search-panel,
+.player-section,
+.results-section,
+.library-section,
+.feature-section,
+#extraMusicFeatures,
+#topTenSection {
+  animation: sectionAppear .5s ease both;
+}
+
+@keyframes sectionAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  letter-spacing: .035em;
 }
 
 .search-panel > h2 {
@@ -255,13 +346,8 @@ main {
   margin-bottom: 22px;
 }
 
-h2 {
-  margin: 0;
-  font-size: clamp(1.2rem,3vw,1.55rem);
-  letter-spacing: .035em;
-}
+/* ---------- SEARCH FORM ---------- */
 
-/* SEARCH FORM */
 #searchForm {
   display: flex;
   gap: 12px;
@@ -274,7 +360,7 @@ h2 {
   min-width: 0;
   padding: 16px 18px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 15px;
   outline: none;
   background: var(--input);
   color: var(--text);
@@ -291,32 +377,20 @@ h2 {
 }
 
 #searchForm button {
-  padding: 0 25px;
+  min-width: 58px;
+  min-height: 52px;
+  padding: 0 20px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 15px;
+  background: linear-gradient(110deg, var(--accent), var(--pink));
   color: var(--button-text);
-  background: linear-gradient(110deg,var(--accent),var(--pink));
+  font-size: 23px;
   font-weight: 900;
-  cursor: pointer;
+  box-shadow: 0 5px 18px var(--line);
 }
 
-/* BUTTONS */
-button {
-  font-family: inherit;
-  transition: .2s;
-}
+/* ---------- QUICK SEARCH ---------- */
 
-button:hover {
-  filter: brightness(1.1);
-  transform: translateY(-2px);
-}
-
-button:focus-visible {
-  outline: 3px solid var(--pink);
-  outline-offset: 3px;
-}
-
-/* QUICK SEARCH CHIPS */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -326,13 +400,20 @@ button:focus-visible {
 }
 
 .chips button {
-  padding: 10px 15px;
+  min-width: 48px;
+  min-height: 45px;
+  padding: 9px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  color: var(--text);
   background: var(--chip);
-  font-weight: 650;
-  cursor: pointer;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.chips button:hover {
+  background: var(--accent);
+  color: var(--button-text);
 }
 
 #status {
@@ -342,7 +423,8 @@ button:focus-visible {
   line-height: 1.5;
 }
 
-/* SECTION HEADINGS */
+/* ---------- SECTION HEADINGS ---------- */
+
 .section-heading {
   display: flex;
   align-items: center;
@@ -356,24 +438,27 @@ button:focus-visible {
 }
 
 .playing-label {
-  padding: 9px 13px;
+  padding: 9px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--accent);
   font-size: .8rem;
-  font-weight: 800;
+  font-weight: 900;
+  white-space: nowrap;
 }
 
-/* MUSIC PLAYER */
+/* ---------- MUSIC PLAYER ---------- */
+
 .player-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
   max-height: 560px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 20px;
   background: #05040d;
+  box-shadow: 0 10px 30px rgba(0,0,0,.3);
 }
 
 #player {
@@ -402,13 +487,24 @@ button:focus-visible {
 .big-music-icon {
   display: grid;
   place-items: center;
-  width: 76px;
-  height: 76px;
+  width: 78px;
+  height: 78px;
   margin-bottom: 15px;
   border-radius: 25px;
-  background: linear-gradient(135deg,var(--accent),var(--pink));
+  background: linear-gradient(135deg, var(--accent), var(--pink));
   color: var(--button-text);
-  font-size: 42px;
+  font-size: 43px;
+  box-shadow: 0 0 35px var(--line);
+  animation: musicPulse 2s infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
 }
 
 #playerPlaceholder p {
@@ -419,10 +515,11 @@ button:focus-visible {
   font-size: .85rem;
 }
 
-/* SEARCH RESULTS AND LIBRARIES */
+/* ---------- RESULTS GRID ---------- */
+
 .results {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 16px;
 }
 
@@ -430,25 +527,28 @@ button:focus-visible {
   display: none;
 }
 
-/* SONG CARDS */
+/* ---------- SONG CARDS ---------- */
+
 .video-card {
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--card);
-  transition: transform .2s,border-color .2s;
+  box-shadow: 0 7px 20px var(--shadow);
+  transition: transform .25s, border-color .25s, box-shadow .25s;
 }
 
 .video-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   border-color: var(--accent);
+  box-shadow: 0 12px 28px var(--line);
 }
 
 .video-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   background: #080612;
 }
@@ -470,43 +570,306 @@ button:focus-visible {
   font-size: .88rem;
 }
 
-.video-card button {
-  padding: 10px 17px;
-  border: 0;
-  border-radius: 10px;
-  background: linear-gradient(110deg,var(--accent),var(--pink));
+/* ---------- CARD BUTTONS ---------- */
+
+.video-card button,
+.card-buttons button {
+  min-height: 42px;
+  padding: 10px 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: linear-gradient(110deg, var(--accent), var(--pink));
   color: var(--button-text);
+  font-size: 17px;
   font-weight: 900;
-  cursor: pointer;
 }
 
-/* CARD BUTTONS */
 .card-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 9px;
   margin-top: 12px;
 }
 
 .card-buttons button {
+  flex: 0 0 auto;
   margin: 0;
 }
 
-/* EMPTY LIBRARY */
+/* ---------- QUEUE ---------- */
+
+#queueResults {
+  display: grid;
+  gap: 12px;
+}
+
+#queueResults .video-card,
+.queue-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+#queueResults img,
+.queue-item img {
+  width: 105px;
+  height: 65px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+#queueResults .info,
+.queue-item .info {
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+}
+
+#queueResults h3,
+.queue-item h3 {
+  font-size: .92rem;
+  margin: 0 0 7px;
+}
+
+#queueResults button,
+.queue-item button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 7px 11px;
+}
+
+/* ---------- EMPTY LIBRARY ---------- */
+
 .empty-library {
   display: block;
   padding: 22px;
   border: 1px dashed var(--line);
   border-radius: 15px;
+  background: var(--panel2);
   color: var(--muted);
   text-align: center;
 }
 
-/* FOOTER */
+/* ---------- MUSIC FEATURE BUTTONS ---------- */
+
+.feature-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.feature-buttons button,
+.sleep-tools button {
+  min-width: 48px;
+  min-height: 46px;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  color: var(--button-text);
+  font-size: 20px;
+  font-weight: 900;
+  box-shadow: 0 5px 18px var(--line);
+}
+
+.feature-buttons button:hover,
+.sleep-tools button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px var(--line);
+}
+
+/* ---------- SLEEP TIMER ---------- */
+
+.sleep-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel2);
+}
+
+.sleep-tools label {
+  font-weight: 800;
+}
+
+.sleep-tools select {
+  min-height: 43px;
+  padding: 10px 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sleep-tools p {
+  flex-basis: 100%;
+  margin: 5px 0 0;
+  color: var(--pink);
+  font-weight: 700;
+}
+
+/* ---------- FEATURE NOTE ---------- */
+
+.feature-note {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--panel2);
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---------- NEW FEATURES PANEL ---------- */
+
+#extraMusicFeatures,
+#topTenSection,
+.feature-section {
+  margin: 22px 0;
+  padding: clamp(18px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--panel);
+  box-shadow: 0 12px 35px var(--shadow);
+}
+
+#extraMusicFeatures h2,
+#topTenSection h2,
+.feature-section h2 {
+  color: var(--accent);
+}
+
+/* ---------- MOOD MUSIC ---------- */
+
+.mood-buttons,
+.mood-list,
+.mood-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mood-buttons button,
+.mood-list button,
+.mood-controls button {
+  min-width: 48px;
+  min-height: 46px;
+  padding: 10px 15px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--chip);
+  color: var(--text);
+  font-size: 21px;
+}
+
+/* ---------- PLAYLIST CONTROLS ---------- */
+
+.playlist-controls,
+.playlist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.playlist-controls button,
+.playlist-actions button {
+  min-width: 45px;
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  color: var(--button-text);
+  font-size: 19px;
+}
+
+/* ---------- INPUTS INSIDE TOOLS ---------- */
+
+#extraMusicFeatures input,
+#extraMusicFeatures select,
+#extraMusicFeatures textarea,
+#topTenSection input,
+#topTenSection select,
+.feature-section input,
+.feature-section select {
+  max-width: 100%;
+  min-height: 42px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--input);
+  color: var(--text);
+}
+
+/* ---------- SHARE / VOICE / INSTALL ---------- */
+
+#shareCurrentSong,
+#voiceSearchBtn,
+#installAppBtn,
+.share-song-btn,
+.voice-search-btn,
+.install-app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 12px 18px;
+  margin: 6px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  color: var(--button-text);
+  font-size: 20px;
+  font-weight: 900;
+  box-shadow: 0 5px 18px var(--line);
+}
+
+#shareCurrentSong:hover,
+#voiceSearchBtn:hover,
+#installAppBtn:hover,
+.share-song-btn:hover,
+.voice-search-btn:hover,
+.install-app-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px var(--line);
+}
+
+/* ---------- GENERAL TOOL BUTTONS ---------- */
+
+#extraMusicFeatures button,
+#topTenSection button,
+.feature-section button {
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#extraMusicFeatures button:hover,
+#topTenSection button:hover,
+.feature-section button:hover {
+  filter: brightness(1.15);
+}
+
+/* ---------- FOOTER ---------- */
+
 footer {
-  width: min(100% - 32px,1000px);
+  width: min(100% - 32px, 1000px);
   margin: 36px auto 0;
-  padding: 22px 12px 30px;
+  padding: 25px 12px 35px;
   border-top: 1px solid var(--line);
   color: var(--muted);
   text-align: center;
@@ -523,16 +886,69 @@ footer span {
   font-size: .8rem;
 }
 
-/* MOBILE RESPONSIVE */
-@media(max-width:560px) {
+/* ---------- SCROLLBAR ---------- */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pink);
+}
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 800px) {
+  main {
+    width: min(100% - 24px, 1000px);
+  }
+
+  .results {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  }
+
   .hero {
-    margin-top: 16px;
+    width: calc(100% - 24px);
+  }
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 560px) {
+  .hero {
+    margin: 14px auto;
+    padding: 22px 16px 40px;
     border-radius: 22px;
-    padding: 25px 18px 42px;
   }
 
   .hero-content {
-    margin-top: 45px;
+    margin-top: 42px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.8rem, 9vw, 3rem);
+  }
+
+  .brand {
+    font-size: .9rem;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  main {
+    width: calc(100% - 20px);
   }
 
   #searchForm {
@@ -540,15 +956,19 @@ footer span {
   }
 
   #searchForm button {
+    width: 100%;
     min-height: 50px;
   }
 
   .search-panel,
   .player-section,
   .results-section,
-  .library-section {
+  .library-section,
+  #extraMusicFeatures,
+  #topTenSection,
+  .feature-section {
+    padding: 17px;
     border-radius: 18px;
-    padding: 18px;
   }
 
   .chips {
@@ -556,223 +976,42 @@ footer span {
   }
 
   .chips button {
-    font-size: .86rem;
-    padding: 9px 12px;
+    min-width: 43px;
+    min-height: 43px;
+    padding: 8px 11px;
   }
 
   .section-heading {
     align-items: flex-start;
   }
 
-  .theme-picker {
-    margin: 18px 0;
+  .playing-label {
+    font-size: .7rem;
+    padding: 8px 10px;
   }
-}
 
-
-
-/* ===== THEME MATCHING MUSIC BUTTONS ===== */
-
-.feature-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 20px 0;
-}
-
-.feature-buttons button,
-.sleep-tools button {
-  padding: 13px 22px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--accent), var(--pink));
-  color: var(--button-text);
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 5px 18px var(--line);
-  transition: all .25s ease;
-}
-
-.feature-buttons button:hover,
-.sleep-tools button:hover {
-  transform: translateY(-4px);
-  filter: brightness(1.15);
-}
-
-.feature-buttons button:active,
-.sleep-tools button:active {
-  transform: scale(.96);
-}
-
-.sleep-tools {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 22px 0;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--panel2);
-}
-
-.sleep-tools label {
-  font-weight: 800;
-}
-
-.sleep-tools select {
-  padding: 11px 16px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--card);
-  color: var(--text);
-  font-size: 14px;
-}
-
-.sleep-tools p {
-  flex-basis: 100%;
-  margin: 5px 0 0;
-  color: var(--pink);
-  font-weight: 700;
-}
-
-.feature-note {
-  padding: 12px;
-  border-radius: 12px;
-  background: var(--panel2);
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-@media (max-width: 600px) {
-  .feature-buttons {
-    display: grid;
+  .results {
     grid-template-columns: 1fr;
   }
 
-  .feature-buttons button,
-  .sleep-tools button,
-  .sleep-tools select {
-    width: 100%;
-    min-height: 46px;
-  }
-}
-
-/* Sleep Timer Design */
-
-.sleep-tools {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 22px 0;
-  padding: 18px;
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 16px;
-  background: rgba(255,255,255,0.04);
-}
-
-.sleep-tools label {
-  font-weight: 800;
-}
-
-.sleep-tools select {
-  padding: 11px 16px;
-  border: 1px solid #22c982;
-  border-radius: 10px;
-  background: #102b20;
-  color: white;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.sleep-tools p {
-  flex-basis: 100%;
-  margin: 5px 0 0;
-  color: #7fffc1;
-  font-weight: 600;
-}
-
-.feature-note {
-  padding: 12px;
-  border-radius: 12px;
-  background: rgba(34,201,130,0.08);
-  color: #9fffd0;
-  line-height: 1.6;
-}
-
-/* Mobile Design */
-
-@media (max-width: 600px) {
   .feature-buttons {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .feature-buttons button,
-  .sleep-tools button {
+  .feature-buttons button {
     width: 100%;
-    min-height: 46px;
   }
 
   .sleep-tools {
     align-items: stretch;
   }
 
-  .sleep-tools select {
+  .sleep-tools select,
+  .sleep-tools button {
     width: 100%;
   }
-}
 
-
-/* PRAFUL MUSIC - NEW FEATURE BUTTON DESIGN */
-
-#shareCurrentSong,
-#voiceSearchBtn,
-#installAppBtn,
-.share-song-btn,
-.voice-search-btn,
-.install-app-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 13px 22px;
-  margin: 7px;
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 14px;
-  background: linear-gradient(135deg, #16a34a, #059669);
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: .3px;
-  cursor: pointer;
-  box-shadow: 0 5px 18px rgba(16,185,129,.22);
-  transition: all .25s ease;
-}
-
-#shareCurrentSong:hover,
-#voiceSearchBtn:hover,
-#installAppBtn:hover,
-.share-song-btn:hover,
-.voice-search-btn:hover,
-.install-app-btn:hover {
-  transform: translateY(-3px);
-  background: linear-gradient(135deg, #22c55e, #10b981);
-  box-shadow: 0 9px 24px rgba(16,185,129,.35);
-}
-
-#shareCurrentSong:active,
-#voiceSearchBtn:active,
-#installAppBtn:active,
-.share-song-btn:active,
-.voice-search-btn:active,
-.install-app-btn:active {
-  transform: scale(.96);
-}
-
-@media(max-width:600px) {
   #shareCurrentSong,
   #voiceSearchBtn,
   #installAppBtn,
@@ -781,21 +1020,57 @@ footer span {
   .install-app-btn {
     width: 100%;
     margin: 6px 0;
-    padding: 14px;
+  }
+
+  #queueResults .video-card,
+  .queue-item {
+    gap: 9px;
+  }
+
+  #queueResults img,
+  .queue-item img {
+    width: 90px;
+    height: 58px;
+  }
+
+  footer {
+    width: calc(100% - 20px);
   }
 }
 
-/* BUTTON ICON DESIGN */
-button {
-  min-width: 45px;
-  min-height: 45px;
-  border-radius: 14px;
-  font-size: 22px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s ease;
+/* ---------- SMALL MOBILE ---------- */
+
+@media (max-width: 360px) {
+  .hero-top {
+    align-items: flex-start;
+  }
+
+  .online-status {
+    font-size: .68rem;
+  }
+
+  .feature-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .card-buttons {
+    gap: 6px;
+  }
+
+  .card-buttons button {
+    padding: 9px 11px;
+  }
 }
 
-button:hover {
-  transform: scale(1.08);
+/* ---------- REDUCED MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

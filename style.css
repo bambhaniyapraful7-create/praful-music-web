@@ -422,3 +422,138 @@ footer span {
     align-items: flex-start;
   }
 }
+
+
+/* PRAFUL MUSIC WEB - PINK & RED THEME */
+
+:root {
+  --bg: #16070d;
+  --panel: #260b16;
+  --panel2: #3b1022;
+  --line: rgba(255, 105, 145, .25);
+  --text: #fff5f7;
+  --muted: #e0aab9;
+  --accent: #ff315f;
+  --pink: #ff8fb1;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, #68152d 0, transparent 60%),
+    var(--bg);
+  color: var(--text);
+}
+
+.hero {
+  background: linear-gradient(135deg, #7d1235, #290817 65%, #a51d43);
+  border-color: var(--line);
+}
+
+.brand-icon,
+.big-music-icon {
+  background: linear-gradient(135deg, #ff315f, #ff9ab8);
+  color: #ffffff;
+}
+
+.online-status {
+  color: #ff8fb1;
+}
+
+.eyebrow,
+.hero h1 span {
+  color: #ff8fb1;
+}
+
+.hero-content > p:last-child {
+  color: #f3bdcc;
+}
+
+.search-panel,
+.player-section,
+.results-section,
+.library-section {
+  background: rgba(48, 10, 25, .94);
+  border-color: var(--line);
+}
+
+#searchInput {
+  background: #190811;
+  border-color: rgba(255, 105, 145, .4);
+  color: #fff5f7;
+}
+
+#searchInput:focus {
+  border-color: #ff315f;
+  box-shadow: 0 0 0 4px rgba(255, 49, 95, .18);
+}
+
+#searchInput::placeholder {
+  color: #d99aaa;
+}
+
+#searchForm button,
+.video-card button {
+  background: linear-gradient(110deg, #ff315f, #ff8fb1);
+  color: #ffffff;
+}
+
+.chips button {
+  background: #481326;
+  border-color: rgba(255, 143, 177, .35);
+  color: #ffe0e9;
+}
+
+#status {
+  color: #e0aab9;
+}
+
+.playing-label {
+  color: #ff8fb1;
+  border-color: var(--line);
+}
+
+.video-card {
+  background: #351020;
+  border-color: var(--line);
+}
+
+.video-card:hover {
+  border-color: #ff315f;
+}
+
+.video-card h3 {
+  color: #fff5f7;
+}
+
+.video-card p {
+  color: #e0aab9;
+}
+
+.empty-library {
+  border-color: rgba(255, 143, 177, .4);
+  color: #e0aab9;
+}
+
+footer {
+  border-color: var(--line);
+  color: #d99aaa;
+}
+
+footer p {
+  color: #ff8fb1;
+}
+
+button:focus-visible {
+  outline-color: #ff8fb1;
+}
+
+.card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.card-buttons button {
+  margin: 0;
+}

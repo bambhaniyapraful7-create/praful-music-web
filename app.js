@@ -242,6 +242,20 @@
     );
   }
 
+function getDurationSeconds(duration) {
+  const match = duration.match(
+    /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/
+  );
+
+  if (!match) return 0;
+
+  return (
+    Number(match[1] || 0) * 3600 +
+    Number(match[2] || 0) * 60 +
+    Number(match[3] || 0)
+  );
+}
+
   async function searchSongs(query) {
     query = String(query || "").trim();
 
@@ -278,17 +292,57 @@
         throw new Error(data.error?.message || "Search failed");
       }
 
-      currentResults = (data.items || [])
-        .filter(item => item.id?.videoId)
-        .map(item => ({
-          videoId: item.id.videoId,
-          title: item.snippet.title,
-          channel: item.snippet.channelTitle,
-          thumbnail:
-            item.snippet.thumbnails.medium?.url ||
-            item.snippet.thumbnails.default?.url ||
-            ""
-        }));
+     
+const videoIds = (data.items || [])
+  .map(item => item.id?.videoId)
+  .filter(Boolean);
+
+if (!videoIds.length) {
+  currentResults = [];
+  renderSearchResults(currentResults);
+  setStatus("Koi result nahi mila.");
+  return;
+}
+
+const detailsUrl = new URL(
+  "https://www.googleapis.com/youtube/v3/videos"
+);
+
+detailsUrl.search = new URLSearchParams({
+  part: "contentDetails",
+  id: videoIds.join(","),
+  key: key
+});
+
+const detailsResponse = await fetch(detailsUrl);
+const detailsData = await detailsResponse.json();
+
+if (!detailsResponse.ok) {
+  throw new Error(detailsData.error?.message || "Duration check failed");
+}
+
+const durationMap = new Map(
+  (detailsData.items || []).map(item => [
+    item.id,
+    getDurationSeconds(item.contentDetails.duration)
+  ])
+);
+
+currentResults = (data.items || [])
+  .filter(item =>
+    item.id?.videoId &&
+    (durationMap.get(item.id.videoId) || 0) >= 120
+  )
+  .map(item => ({
+    videoId: item.id.videoId,
+    title: item.snippet.title,
+    channel: item.snippet.channelTitle,
+    thumbnail:
+      item.snippet.thumbnails.medium?.url ||
+      item.snippet.thumbnails.default?.url ||
+      ""
+  }));
+
 
       renderSearchResults(currentResults);
 

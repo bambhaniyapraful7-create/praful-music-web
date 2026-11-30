@@ -1,22 +1,21 @@
 
 {
-  "name": "Praful Music",
-  "short_name": "Praful Music",
-  "description": "Praful Music Android App",
+  "name": "PRAFUL BAMBHANIYA KI MUSIC WEB",
+  "short_name": "PRAFUL MUSIC",
+  "description": "Your personal music web",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#111111",
-  "theme_color": "#111111",
+  "background_color": "#100d25",
+  "theme_color": "#100d25",
   "icons": [
     {
-      "src": "./icons/icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "./icons/icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

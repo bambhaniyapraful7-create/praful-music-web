@@ -1,7 +1,7 @@
 
 /* ==========================================
    PRAFUL BAMBHANIYA KI MUSIC WEB
-   COMPLETE UPGRADE - DISCOVER MUSIC EDITION
+   COMPLETE UPGRADE - NO SHARE / VOICE / APP
 ========================================== */
 
 (() => {
@@ -46,7 +46,6 @@
   let ytPlayer = null;
   let pendingVideoId = null;
   let radioLoading = false;
-  let deferredInstallPrompt = null;
   let sleepTimerId = null;
   let searchFilter = "all";
 
@@ -210,7 +209,6 @@
     });
 
     saveData(STORAGE.playLog, log.slice(-3000));
-
     updatePlayCount(song);
   }
 
@@ -394,7 +392,6 @@
       };
 
       const name = document.createElement("span");
-
       name.textContent = (index === currentIndex ? "▶ " : "") + song.title;
       name.style.flex = "1";
       name.style.minWidth = "140px";
@@ -450,7 +447,8 @@
   }
 
   function removeSong(storageKey, videoId) {
-    const updated = loadData(storageKey).filter(item => item.videoId !== videoId);
+    const updated = loadData(storageKey)
+      .filter(item => item.videoId !== videoId);
 
     saveData(storageKey, updated);
     renderLibraries();
@@ -533,10 +531,6 @@
         removeSong(storageKey, song.videoId);
       }));
     }
-
-    buttons.appendChild(makeButton("🔗", "Share", () => {
-      shareSong(song);
-    }));
 
     info.append(heading, channel, buttons);
     card.append(image, info);
@@ -828,7 +822,10 @@
     const stats = getStatistics();
     const box = $("statisticsResults");
 
-    if (!box) return;
+    if (!box) {
+      setStatus("Statistics section HTML mein nahi mila.");
+      return;
+    }
 
     box.replaceChildren();
 
@@ -1134,36 +1131,6 @@
   }
 
   // ==========================================
-  // SHARE SONG
-  // ==========================================
-
-  async function shareSong(song) {
-    if (!song?.videoId) return;
-
-    const url = "https://www.youtube.com/watch?v=" +
-      encodeURIComponent(song.videoId);
-
-    try {
-      if (navigator.share) {
-        await navigator.share({
-          title: song.title,
-          text: "Listen on PRAFUL MUSIC WEB",
-          url
-        });
-      } else if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(url);
-        setStatus("🔗 Link copy ho gaya.");
-      } else {
-        prompt("Song link copy karein:", url);
-      }
-    } catch (error) {
-      if (error.name !== "AbortError") {
-        setStatus("Share nahi ho saka.");
-      }
-    }
-  }
-
-  // ==========================================
   // LYRICS
   // ==========================================
 
@@ -1186,47 +1153,6 @@
     );
 
     setStatus("🎤 Lyrics search khol diya.");
-  }
-
-  // ==========================================
-  // VOICE SEARCH
-  // ==========================================
-
-  function startVoiceSearch() {
-    const SpeechRecognition =
-      window.SpeechRecognition ||
-      window.webkitSpeechRecognition;
-
-    if (!SpeechRecognition) {
-      setStatus("Voice Search browser mein supported nahi hai.");
-      return;
-    }
-
-    const recognition = new SpeechRecognition();
-
-    recognition.lang = "hi-IN";
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-
-    recognition.onstart = () => {
-      setStatus("🎙 Bolna shuru karein...");
-    };
-
-    recognition.onresult = event => {
-      const text = event.results[0][0].transcript;
-      input.value = text;
-      searchSongs(text);
-    };
-
-    recognition.onerror = () => {
-      setStatus("Microphone permission check karein.");
-    };
-
-    try {
-      recognition.start();
-    } catch {
-      setStatus("Voice Search dobara try karein.");
-    }
   }
 
   // ==========================================
@@ -1438,7 +1364,6 @@
 
     playerSection.insertAdjacentElement("afterend", panel);
 
-    // SEARCH RESULTS KO DISCOVER MUSIC KE ANDAR MOVE KAREIN
     $("discoverMusicSection").appendChild(results);
 
     $("trendingBtn").addEventListener("click", () => {
@@ -1478,94 +1403,6 @@
   }
 
   // ==========================================
-  // PRAFUL MUSIC TOOLS - END OF WEBSITE
-  // ==========================================
-
-  function addNewFeatures() {
-    if ($("prafulNewFeatures")) return;
-
-    const panel = document.createElement("section");
-    panel.id = "prafulNewFeatures";
-    panel.className = "library-section";
-
-    panel.innerHTML = `
-     
-
-      <h3>🔗 SHARE / VOICE / APP</h3>
-
-      <div class="card-buttons feature-buttons">
-        <button type="button" id="shareSongBtn" title="Share">🔗</button>
-        <button type="button" id="voiceSearchBtn" title="Voice Search">🎙</button>
-        <button type="button" id="installAppBtn" title="Install App">📱</button>
-      </div>
-
-      <p class="feature-note">
-        Backup mein aapki playlist, favorites, history aur settings save hoti hain.
-      </p>
-    `;
-
-    document.body.appendChild(panel);
-
-    panel.querySelectorAll("[data-mood]").forEach(button => {
-      button.addEventListener("click", () => {
-        searchMood(button.dataset.mood);
-      });
-    });
-
-    $("createPlaylistBtn").addEventListener("click", createNamedPlaylist);
-    $("renamePlaylistBtn").addEventListener("click", renameNamedPlaylist);
-    $("deletePlaylistBtn").addEventListener("click", deleteNamedPlaylist);
-
-    $("namedPlaylistSelect").addEventListener("change", renderSelectedPlaylist);
-
-    $("addCurrentSongBtn").addEventListener("click", addCurrentSongToNamedPlaylist);
-    $("downloadPlaylistBtn").addEventListener("click", downloadNamedPlaylist);
-    $("statsBtn").addEventListener("click", showStatistics);
-    $("backupBtn").addEventListener("click", createBackup);
-
-    $("restoreBtn").addEventListener("click", () => {
-      $("restoreFile").click();
-    });
-
-    $("restoreFile").addEventListener("change", event => {
-      restoreBackup(event.target.files?.[0]);
-      event.target.value = "";
-    });
-
-    $("shareSongBtn").addEventListener("click", () => {
-      const song = getCurrentSong();
-
-      if (!song) {
-        setStatus("Pehle gaana play karein.");
-        return;
-      }
-
-      shareSong(song);
-    });
-
-    $("voiceSearchBtn").addEventListener("click", startVoiceSearch);
-
-    $("installAppBtn").addEventListener("click", async () => {
-      if (!deferredInstallPrompt) {
-        setStatus("Chrome menu se Install App chunein.");
-        return;
-      }
-
-      deferredInstallPrompt.prompt();
-
-      try {
-        await deferredInstallPrompt.userChoice;
-      } catch (error) {
-        console.error(error);
-      }
-
-      deferredInstallPrompt = null;
-    });
-
-    refreshNamedPlaylistSelect();
-  }
-
-  // ==========================================
   // TOP 10
   // ==========================================
 
@@ -1593,20 +1430,6 @@
       features.insertAdjacentElement("afterend", section);
     }
   }
-
-  // ==========================================
-  // PWA INSTALL
-  // ==========================================
-
-  window.addEventListener("beforeinstallprompt", event => {
-    event.preventDefault();
-    deferredInstallPrompt = event;
-  });
-
-  window.addEventListener("appinstalled", () => {
-    deferredInstallPrompt = null;
-    setStatus("📱 PRAFUL MUSIC WEB install ho gaya.");
-  });
 
   // ==========================================
   // SEARCH FORM
@@ -1667,7 +1490,41 @@
   }
 
   // ==========================================
-  // CLEANUP HISTORY
+  // MOOD / PLAYLIST / STATISTICS / BACKUP
+  // ==========================================
+
+  function addNewFeatures() {
+    document.querySelectorAll("[data-mood]").forEach(button => {
+      button.addEventListener("click", () => {
+        searchMood(button.dataset.mood);
+      });
+    });
+
+    $("createPlaylistBtn")?.addEventListener("click", createNamedPlaylist);
+    $("renamePlaylistBtn")?.addEventListener("click", renameNamedPlaylist);
+    $("deletePlaylistBtn")?.addEventListener("click", deleteNamedPlaylist);
+
+    $("namedPlaylistSelect")?.addEventListener("change", renderSelectedPlaylist);
+    $("addCurrentSongBtn")?.addEventListener("click", addCurrentSongToNamedPlaylist);
+    $("downloadPlaylistBtn")?.addEventListener("click", downloadNamedPlaylist);
+
+    $("statsBtn")?.addEventListener("click", showStatistics);
+    $("backupBtn")?.addEventListener("click", createBackup);
+
+    $("restoreBtn")?.addEventListener("click", () => {
+      $("restoreFile")?.click();
+    });
+
+    $("restoreFile")?.addEventListener("change", event => {
+      restoreBackup(event.target.files?.[0]);
+      event.target.value = "";
+    });
+
+    refreshNamedPlaylistSelect();
+  }
+
+  // ==========================================
+  // CLEANUP HISTORY - 24 HOURS
   // ==========================================
 
   function cleanupHistory() {

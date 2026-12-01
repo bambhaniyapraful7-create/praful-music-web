@@ -1489,62 +1489,7 @@
     panel.className = "library-section";
 
     panel.innerHTML = `
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">PRAFUL MUSIC TOOLS</p>
-          <h2>🚀 NEW FEATURES</h2>
-        </div>
-      </div>
-
-      <h3>😊 MOOD MUSIC</h3>
-
-      <div class="card-buttons feature-buttons">
-        <button type="button" data-mood="happy" title="Happy">😊</button>
-        <button type="button" data-mood="sad" title="Sad">😢</button>
-        <button type="button" data-mood="romantic" title="Romantic">❤️</button>
-        <button type="button" data-mood="party" title="Party">🥳</button>
-        <button type="button" data-mood="workout" title="Workout">💪</button>
-        <button type="button" data-mood="devotional" title="Devotional">🙏</button>
-        <button type="button" data-mood="relax" title="Relax">🌿</button>
-        <button type="button" data-mood="travel" title="Travel">🚗</button>
-        <button type="button" data-mood="old" title="Old Songs">📻</button>
-        <button type="button" data-mood="motivation" title="Motivation">⚡</button>
-      </div>
-
-      <h3>📂 MULTIPLE PLAYLISTS</h3>
-
-      <input id="newPlaylistName" type="text" maxlength="40"
-        placeholder="Playlist name">
-
-      <div class="card-buttons feature-buttons">
-        <button type="button" id="createPlaylistBtn" title="Create">➕</button>
-        <button type="button" id="renamePlaylistBtn" title="Rename">✏</button>
-        <button type="button" id="deletePlaylistBtn" title="Delete">🗑</button>
-      </div>
-
-      <select id="namedPlaylistSelect">
-        <option value="">📂 Select Playlist</option>
-      </select>
-
-      <div class="card-buttons feature-buttons">
-        <button type="button" id="addCurrentSongBtn" title="Add Current Song">➕</button>
-        <button type="button" id="downloadPlaylistBtn" title="Download">⬇</button>
-      </div>
-
-      <div id="namedPlaylistResults" class="results"></div>
-
-      <h3>📊 LISTENING STATISTICS</h3>
-      <button type="button" id="statsBtn" title="Statistics">📊</button>
-      <div id="statisticsResults" class="results"></div>
-
-      <h3>💾 BACKUP AND RESTORE</h3>
-
-      <div class="card-buttons feature-buttons">
-        <button type="button" id="backupBtn" title="Backup">💾</button>
-        <button type="button" id="restoreBtn" title="Restore">📥</button>
-        <input type="file" id="restoreFile"
-          accept=".json,application/json" hidden>
-      </div>
+     
 
       <h3>🔗 SHARE / VOICE / APP</h3>
 

@@ -2,7 +2,8 @@
 /* =========================================================
    PRAFUL MUSIC WEB - 3D PREMIUM PLAYER
    SEARCH • PLAYER • 3D EFFECT • QUALITY CONTROL
-   QUEUE • RADIO • NEXT • PREVIOUS • SHUFFLE • REPEAT
+   QUEUE LOAD MORE • RADIO • NEXT • PREVIOUS
+   SHUFFLE • REPEAT • VOICE • PWA INSTALL
 ========================================================= */
 
 (() => {
@@ -27,6 +28,10 @@
   let playbackQueue = [];
   let currentIndex = 0;
   let currentResults = [];
+
+  // QUEUE LOAD MORE SETTINGS
+  let queueVisibleCount = 5;
+  const QUEUE_LOAD_STEP = 5;
 
   let shuffleMode = false;
   let repeatMode = false;
@@ -194,6 +199,49 @@
         line-height: 1.5;
       }
 
+      /* QUEUE LOAD MORE RAINBOW BUTTON */
+
+      .load-more-queue {
+        display: block;
+        width: 90%;
+        max-width: 350px;
+        margin: 18px auto;
+        padding: 14px 20px;
+        color: #fff !important;
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        border: 2px solid #fff;
+        border-radius: 30px;
+        background: linear-gradient(
+          90deg,
+          #ff005d,
+          #ff9900,
+          #00d084,
+          #008cff,
+          #9b00ff,
+          #ff005d
+        );
+        background-size: 400% 400%;
+        animation: queueButtonRainbow 5s ease infinite;
+        box-shadow:
+          0 0 12px #ff00cc,
+          0 0 25px #8b00ff,
+          0 0 35px #00dfff;
+        cursor: pointer;
+        transition: transform .25s ease;
+      }
+
+      .load-more-queue:hover {
+        transform: scale(1.05);
+      }
+
+      @keyframes queueButtonRainbow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
       @keyframes praful3DGlow {
         0% { background-position: 0% 50%; }
         50% { background-position: 100% 50%; }
@@ -228,7 +276,8 @@
 
       @media (prefers-reduced-motion: reduce) {
         .praful-3d-player,
-        .praful-3d-player::before {
+        .praful-3d-player::before,
+        .load-more-queue {
           animation: none;
         }
       }
@@ -593,6 +642,8 @@
     updateNowPlaying();
   }
 
+  // 🌈 QUEUE WITH LOAD MORE
+
   function renderQueue() {
     const box = $("queueResults");
     if (!box) return;
@@ -601,10 +652,14 @@
 
     if (!playbackQueue.length) {
       box.textContent = "♫ Queue khaali hai.";
+      queueVisibleCount = 5;
       return;
     }
 
-    playbackQueue.forEach((song, index) => {
+    // Visible songs
+    const visibleSongs = playbackQueue.slice(0, queueVisibleCount);
+
+    visibleSongs.forEach((song, index) => {
       const row = document.createElement("div");
       row.className = "queue-item";
 
@@ -630,6 +685,38 @@
 
       box.appendChild(row);
     });
+
+    // LOAD MORE BUTTON
+    if (queueVisibleCount < playbackQueue.length) {
+      const loadMore = document.createElement("button");
+
+      loadMore.type = "button";
+      loadMore.className = "load-more-queue";
+      loadMore.textContent = "🌈 ✨ LOAD MORE ✨";
+
+      loadMore.addEventListener("click", () => {
+        queueVisibleCount += QUEUE_LOAD_STEP;
+        renderQueue();
+      });
+
+      box.appendChild(loadMore);
+    }
+
+    // SHOW LESS BUTTON
+    if (queueVisibleCount > 5) {
+      const showLess = document.createElement("button");
+
+      showLess.type = "button";
+      showLess.className = "load-more-queue";
+      showLess.textContent = "⬆ SHOW LESS";
+
+      showLess.addEventListener("click", () => {
+        queueVisibleCount = 5;
+        renderQueue();
+      });
+
+      box.appendChild(showLess);
+    }
   }
 
   // SEARCH
@@ -808,6 +895,8 @@
 
       playbackQueue = newSongs;
       currentIndex = 0;
+      queueVisibleCount = 5;
+
       playSong(newSongs[0], newSongs, 0);
     } catch (error) {
       radioMode = false;
@@ -1041,7 +1130,6 @@
   initialize();
 
 })();
-
 
 /* PRAFUL MUSIC THEME SYSTEM */
 

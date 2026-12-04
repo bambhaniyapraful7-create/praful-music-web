@@ -1,8 +1,10 @@
 
 /* =========================================================
-   PRAFUL MUSIC WEB - 3D PREMIUM PLAYER
-   SEARCH • PLAYER • 3D EFFECT • QUALITY CONTROL
-   QUEUE LOAD MORE • RADIO • NEXT • PREVIOUS
+   PRAFUL MUSIC WEB - 3D RAINBOW PREMIUM PLAYER
+   ALL SECTIONS RAINBOW GLOW
+   SEARCH 30 + LOAD MORE 30
+   QUEUE LOAD MORE
+   PLAYER • QUALITY • RADIO • NEXT • PREVIOUS
    SHUFFLE • REPEAT • VOICE • PWA INSTALL
 ========================================================= */
 
@@ -25,13 +27,26 @@
     return;
   }
 
+  // ==========================================
+  // GLOBAL VARIABLES
+  // ==========================================
+
   let playbackQueue = [];
   let currentIndex = 0;
   let currentResults = [];
 
-  // QUEUE LOAD MORE SETTINGS
+  // QUEUE LOAD MORE
   let queueVisibleCount = 5;
   const QUEUE_LOAD_STEP = 5;
+
+  // SEARCH LOAD MORE
+  let allSearchResults = [];
+  let currentSearchQuery = "";
+  let nextSearchPageToken = null;
+  let searchVisibleCount = 30;
+  let isLoadingMore = false;
+
+  const SEARCH_VISIBLE_STEP = 30;
 
   let shuffleMode = false;
   let repeatMode = false;
@@ -57,7 +72,9 @@
     tiny: "144p"
   };
 
+  // ==========================================
   // STATUS
+  // ==========================================
 
   function setStatus(message) {
     statusBox.textContent = message;
@@ -94,7 +111,9 @@
     return button;
   }
 
-  // 3D PLAYER DESIGN
+  // ==========================================
+  // 🌈 ALL SECTION RAINBOW GLOW DESIGN
+  // ==========================================
 
   function add3DPlayerDesign() {
     if ($("praful3DPlayerStyle")) return;
@@ -103,6 +122,97 @@
     style.id = "praful3DPlayerStyle";
 
     style.textContent = `
+
+      :root {
+        --praful-rainbow: linear-gradient(
+          120deg,
+          #ff005d,
+          #ff9900,
+          #ffee00,
+          #00e676,
+          #00c8ff,
+          #8b00ff,
+          #ff005d
+        );
+      }
+
+      /* GLOBAL RAINBOW BACKGROUND EFFECT */
+
+      body {
+        background-attachment: fixed;
+      }
+
+      /* RAINBOW HEADINGS */
+
+      h1, h2, h3,
+      .library-section h2,
+      #nowPlayingTitle {
+        background: var(--praful-rainbow);
+        background-size: 300% 300%;
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent !important;
+        animation: prafulAllRainbow 7s linear infinite;
+        text-shadow: 0 0 12px rgba(255,0,200,.35);
+      }
+
+      /* ALL BUTTONS */
+
+      button {
+        color: #fff !important;
+        font-weight: 800 !important;
+        cursor: pointer;
+        transition: .3s ease;
+      }
+
+      button:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow:
+          0 0 12px #ff00cc,
+          0 0 24px #00dfff,
+          0 0 35px #8b00ff;
+      }
+
+      /* SEARCH AND INPUT */
+
+      input, select, textarea {
+        transition: .3s ease;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: 2px solid #ff00cc !important;
+        box-shadow:
+          0 0 10px #ff00cc,
+          0 0 20px #00dfff !important;
+      }
+
+      /* RAINBOW SECTIONS */
+
+      .library-section,
+      .video-card,
+      .queue-item,
+      .praful-quality-box {
+        position: relative;
+        border: 1px solid rgba(255,0,200,.45) !important;
+        box-shadow:
+          0 0 8px rgba(255,0,200,.25),
+          0 0 16px rgba(0,200,255,.18);
+        transition: .3s ease;
+      }
+
+      .library-section:hover,
+      .video-card:hover,
+      .queue-item:hover {
+        box-shadow:
+          0 0 14px #ff00cc,
+          0 0 24px #00dfff,
+          0 0 32px #8b00ff;
+      }
+
+      /* RAINBOW 3D PLAYER */
+
       .praful-3d-player {
         position: relative !important;
         isolation: isolate;
@@ -110,15 +220,9 @@
         padding: 5px;
         margin: 14px auto;
         border-radius: 22px;
-        background: linear-gradient(
-          135deg,
-          #ff315f,
-          #8b2cff,
-          #ff8fb1,
-          #ff315f
-        );
+        background: var(--praful-rainbow);
         background-size: 300% 300%;
-        animation: praful3DGlow 7s ease infinite;
+        animation: prafulAllRainbow 7s ease infinite;
         box-shadow:
           0 0 14px rgba(255,49,95,.45),
           0 0 35px rgba(139,44,255,.25),
@@ -131,14 +235,9 @@
         position: absolute;
         inset: -5px;
         border-radius: 26px;
-        background: linear-gradient(
-          135deg,
-          #ff315f,
-          #8b2cff,
-          #ff8fb1
-        );
+        background: var(--praful-rainbow);
         filter: blur(17px);
-        opacity: .35;
+        opacity: .45;
         z-index: -1;
         animation: praful3DPulse 3s ease-in-out infinite;
       }
@@ -160,6 +259,8 @@
         border-radius: 17px !important;
       }
 
+      /* QUALITY BOX */
+
       .praful-quality-box {
         display: flex;
         align-items: center;
@@ -168,7 +269,6 @@
         gap: 10px;
         padding: 13px;
         margin: 12px 0;
-        border: 1px solid rgba(255,143,177,.35);
         border-radius: 15px;
         background: rgba(255,49,95,.08);
       }
@@ -182,7 +282,7 @@
         min-width: 150px;
         max-width: 100%;
         padding: 10px 14px;
-        border: 1px solid #ff315f;
+        border: 2px solid #ff315f;
         border-radius: 12px;
         background: #16070d;
         color: #fff;
@@ -199,31 +299,24 @@
         line-height: 1.5;
       }
 
-      /* QUEUE LOAD MORE RAINBOW BUTTON */
+      /* QUEUE LOAD MORE */
 
-      .load-more-queue {
+      .load-more-queue,
+      .load-more-search {
         display: block;
         width: 90%;
-        max-width: 350px;
+        max-width: 360px;
         margin: 18px auto;
         padding: 14px 20px;
         color: #fff !important;
         font-size: 15px;
         font-weight: 900;
         letter-spacing: 1px;
-        border: 2px solid #fff;
+        border: 2px solid #fff !important;
         border-radius: 30px;
-        background: linear-gradient(
-          90deg,
-          #ff005d,
-          #ff9900,
-          #00d084,
-          #008cff,
-          #9b00ff,
-          #ff005d
-        );
-        background-size: 400% 400%;
-        animation: queueButtonRainbow 5s ease infinite;
+        background: var(--praful-rainbow) !important;
+        background-size: 400% 400% !important;
+        animation: prafulAllRainbow 4s ease infinite;
         box-shadow:
           0 0 12px #ff00cc,
           0 0 25px #8b00ff,
@@ -232,17 +325,19 @@
         transition: transform .25s ease;
       }
 
-      .load-more-queue:hover {
+      .load-more-queue:hover,
+      .load-more-search:hover {
         transform: scale(1.05);
       }
 
-      @keyframes queueButtonRainbow {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
+      .load-more-search:disabled {
+        opacity: .65;
+        cursor: wait;
       }
 
-      @keyframes praful3DGlow {
+      /* RAINBOW ANIMATIONS */
+
+      @keyframes prafulAllRainbow {
         0% { background-position: 0% 50%; }
         50% { background-position: 100% 50%; }
         100% { background-position: 0% 50%; }
@@ -277,7 +372,8 @@
       @media (prefers-reduced-motion: reduce) {
         .praful-3d-player,
         .praful-3d-player::before,
-        .load-more-queue {
+        .load-more-queue,
+        .load-more-search {
           animation: none;
         }
       }
@@ -294,7 +390,9 @@
     }
   }
 
+  // ==========================================
   // YOUTUBE API
+  // ==========================================
 
   function loadYouTubeAPI() {
     if (window.YT && window.YT.Player) {
@@ -393,7 +491,8 @@
 
             setStatus(
               "❌ " +
-              (messages[event.data] || "YouTube playback error: " + event.data)
+              (messages[event.data] ||
+                "YouTube playback error: " + event.data)
             );
 
             console.error("YouTube Error:", event.data);
@@ -415,7 +514,9 @@
     }
   }
 
+  // ==========================================
   // QUALITY CONTROL
+  // ==========================================
 
   function refreshQualityOptions() {
     const select = $("qualitySelect");
@@ -458,6 +559,7 @@
 
   function changeVideoQuality() {
     const select = $("qualitySelect");
+
     if (!select || !playerReady || !ytPlayer) {
       setStatus("Pehle video play karein.");
       return;
@@ -497,14 +599,19 @@
     }
   }
 
+  // ==========================================
   // PLAY SONG
+  // ==========================================
 
   function playSong(song, queue = null, index = 0) {
     if (!song || !song.videoId) return;
 
     if (queue && queue.length) {
       playbackQueue = [...queue];
-      currentIndex = Math.max(0, Math.min(index, queue.length - 1));
+      currentIndex = Math.max(
+        0,
+        Math.min(index, queue.length - 1)
+      );
     } else {
       playbackQueue = [song];
       currentIndex = 0;
@@ -545,11 +652,15 @@
     const song = getCurrentSong();
 
     if (box) {
-      box.textContent = song ? "♫ " + song.title : "♫ Nothing playing";
+      box.textContent = song
+        ? "♫ " + song.title
+        : "♫ Nothing playing";
     }
   }
 
+  // ==========================================
   // NEXT / PREVIOUS
+  // ==========================================
 
   function playNextSong() {
     if (!playbackQueue.length) {
@@ -578,7 +689,11 @@
       }
     }
 
-    playSong(playbackQueue[currentIndex], playbackQueue, currentIndex);
+    playSong(
+      playbackQueue[currentIndex],
+      playbackQueue,
+      currentIndex
+    );
   }
 
   function playPreviousSong() {
@@ -599,7 +714,11 @@
       currentIndex = playbackQueue.length - 1;
     }
 
-    playSong(playbackQueue[currentIndex], playbackQueue, currentIndex);
+    playSong(
+      playbackQueue[currentIndex],
+      playbackQueue,
+      currentIndex
+    );
   }
 
   function handleSongEnded() {
@@ -613,12 +732,16 @@
     }
   }
 
+  // ==========================================
   // QUEUE
+  // ==========================================
 
   function addToQueue(song) {
     if (!song?.videoId) return;
 
-    if (playbackQueue.some(item => item.videoId === song.videoId)) {
+    if (
+      playbackQueue.some(item => item.videoId === song.videoId)
+    ) {
       setStatus("Gaana queue mein pehle se hai.");
       return;
     }
@@ -642,7 +765,9 @@
     updateNowPlaying();
   }
 
-  // 🌈 QUEUE WITH LOAD MORE
+  // ==========================================
+  // QUEUE LOAD MORE
+  // ==========================================
 
   function renderQueue() {
     const box = $("queueResults");
@@ -656,8 +781,10 @@
       return;
     }
 
-    // Visible songs
-    const visibleSongs = playbackQueue.slice(0, queueVisibleCount);
+    const visibleSongs = playbackQueue.slice(
+      0,
+      queueVisibleCount
+    );
 
     visibleSongs.forEach((song, index) => {
       const row = document.createElement("div");
@@ -686,7 +813,6 @@
       box.appendChild(row);
     });
 
-    // LOAD MORE BUTTON
     if (queueVisibleCount < playbackQueue.length) {
       const loadMore = document.createElement("button");
 
@@ -702,7 +828,6 @@
       box.appendChild(loadMore);
     }
 
-    // SHOW LESS BUTTON
     if (queueVisibleCount > 5) {
       const showLess = document.createElement("button");
 
@@ -719,40 +844,57 @@
     }
   }
 
-  // SEARCH
+  // ==========================================
+  // YOUTUBE SEARCH API + PAGINATION
+  // ==========================================
 
-  async function fetchSongs(query, maxResults = 25) {
+  async function fetchSongs(query, pageToken = "") {
     if (!API_KEY) {
-      throw new Error("config.js mein PRAFUL_CONFIG.YOUTUBE_API_KEY nahi mili.");
+      throw new Error(
+        "config.js mein PRAFUL_CONFIG.YOUTUBE_API_KEY nahi mili."
+      );
     }
 
     const searchURL = new URL(
       "https://www.googleapis.com/youtube/v3/search"
     );
 
-    searchURL.search = new URLSearchParams({
+    const params = {
       part: "snippet",
       type: "video",
-      maxResults: String(maxResults),
+      maxResults: "50",
       safeSearch: "strict",
       regionCode: "IN",
       relevanceLanguage: "hi",
       q: query,
       key: API_KEY
-    }).toString();
+    };
+
+    if (pageToken) {
+      params.pageToken = pageToken;
+    }
+
+    searchURL.search = new URLSearchParams(params).toString();
 
     const response = await fetch(searchURL);
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error?.message || "YouTube search failed.");
+      throw new Error(
+        data.error?.message || "YouTube search failed."
+      );
     }
 
     const ids = (data.items || [])
       .map(item => item.id?.videoId)
       .filter(Boolean);
 
-    if (!ids.length) return [];
+    if (!ids.length) {
+      return {
+        songs: [],
+        nextPageToken: data.nextPageToken || null
+      };
+    }
 
     const detailsURL = new URL(
       "https://www.googleapis.com/youtube/v3/videos"
@@ -768,7 +910,9 @@
     const details = await detailsResponse.json();
 
     if (!detailsResponse.ok) {
-      throw new Error(details.error?.message || "Video details failed.");
+      throw new Error(
+        details.error?.message || "Video details failed."
+      );
     }
 
     const durations = new Map(
@@ -778,9 +922,11 @@
       ])
     );
 
-    return (data.items || [])
+    const songs = (data.items || [])
       .filter(item => {
         const id = item.id?.videoId;
+
+        // Minimum 2 minutes
         return id && (durations.get(id) || 0) >= 120;
       })
       .map(item => ({
@@ -791,7 +937,16 @@
           item.snippet?.thumbnails?.medium?.url ||
           item.snippet?.thumbnails?.default?.url || ""
       }));
+
+    return {
+      songs,
+      nextPageToken: data.nextPageToken || null
+    };
   }
+
+  // ==========================================
+  // SEARCH FIRST 30 RESULTS
+  // ==========================================
 
   async function searchSongs(query) {
     query = String(query || "").trim();
@@ -803,22 +958,36 @@
 
     const requestNumber = ++searchRequestNumber;
 
+    currentSearchQuery = query;
+    nextSearchPageToken = null;
+    searchVisibleCount = 30;
+    isLoadingMore = false;
+
+    allSearchResults = [];
+    currentResults = [];
+
     setStatus("🔍 Gaane search ho rahe hain...");
     results.replaceChildren();
 
     try {
-      const songs = await fetchSongs(query);
+      const page = await fetchSongs(query);
 
       if (requestNumber !== searchRequestNumber) return;
 
-      currentResults = songs;
-      renderResults(songs);
+      allSearchResults = page.songs;
+      currentResults = allSearchResults;
+      nextSearchPageToken = page.nextPageToken;
+
+      renderResults(allSearchResults);
 
       setStatus(
-        songs.length
-          ? "✅ " + songs.length + " gaane mile."
+        allSearchResults.length
+          ? "✅ " +
+            Math.min(30, allSearchResults.length) +
+            " gaane dikh rahe hain."
           : "Koi gaana nahi mila."
       );
+
     } catch (error) {
       if (requestNumber !== searchRequestNumber) return;
 
@@ -826,6 +995,85 @@
       setStatus("❌ " + error.message);
     }
   }
+
+  // ==========================================
+  // SEARCH LOAD MORE 30
+  // ==========================================
+
+  async function loadMoreSearchResults() {
+    if (isLoadingMore) return;
+
+    if (!nextSearchPageToken) {
+      setStatus("Aur naye results available nahi hain.");
+      return;
+    }
+
+    const requestNumber = searchRequestNumber;
+    const targetCount =
+      searchVisibleCount + SEARCH_VISIBLE_STEP;
+
+    isLoadingMore = true;
+    renderResults(allSearchResults);
+    setStatus("⏳ Aur gaane load ho rahe hain...");
+
+    try {
+      while (
+        allSearchResults.length < targetCount &&
+        nextSearchPageToken
+      ) {
+        const page = await fetchSongs(
+          currentSearchQuery,
+          nextSearchPageToken
+        );
+
+        if (requestNumber !== searchRequestNumber) return;
+
+        nextSearchPageToken = page.nextPageToken;
+
+        const existingIds = new Set(
+          allSearchResults.map(song => song.videoId)
+        );
+
+        page.songs.forEach(song => {
+          if (!existingIds.has(song.videoId)) {
+            allSearchResults.push(song);
+            existingIds.add(song.videoId);
+          }
+        });
+      }
+
+      if (requestNumber !== searchRequestNumber) return;
+
+      searchVisibleCount = Math.min(
+        targetCount,
+        allSearchResults.length
+      );
+
+      currentResults = allSearchResults;
+
+      renderResults(allSearchResults);
+
+      setStatus(
+        "✅ " + searchVisibleCount + " gaane dikh rahe hain."
+      );
+
+    } catch (error) {
+      if (requestNumber !== searchRequestNumber) return;
+
+      console.error(error);
+      setStatus("❌ " + error.message);
+
+    } finally {
+      if (requestNumber === searchRequestNumber) {
+        isLoadingMore = false;
+        renderResults(allSearchResults);
+      }
+    }
+  }
+
+  // ==========================================
+  // SEARCH RESULTS DISPLAY
+  // ==========================================
 
   function renderResults(songs) {
     results.replaceChildren();
@@ -835,7 +1083,12 @@
       return;
     }
 
-    songs.forEach((song, index) => {
+    const visibleSongs = songs.slice(
+      0,
+      searchVisibleCount
+    );
+
+    visibleSongs.forEach((song, index) => {
       const card = document.createElement("article");
       card.className = "video-card";
 
@@ -858,7 +1111,7 @@
 
       buttons.append(
         makeButton("▶", "Play", () =>
-          playSong(song, songs, index)
+          playSong(song, allSearchResults, index)
         ),
         makeButton("➕", "Add to Queue", () =>
           addToQueue(song)
@@ -867,11 +1120,73 @@
 
       info.append(heading, channel, buttons);
       card.append(image, info);
+
       results.appendChild(card);
     });
+
+    // LOAD MORE BUTTON
+
+    if (
+      searchVisibleCount < songs.length ||
+      nextSearchPageToken
+    ) {
+      const loadMore = document.createElement("button");
+
+      loadMore.type = "button";
+      loadMore.className = "load-more-search";
+      loadMore.disabled = isLoadingMore;
+
+      loadMore.textContent = isLoadingMore
+        ? "⏳ LOADING..."
+        : "🌈 ✨ LOAD MORE ✨";
+
+      loadMore.addEventListener("click", async () => {
+        if (isLoadingMore) return;
+
+        // Show already fetched hidden results first
+        if (
+          songs.length - searchVisibleCount >=
+          SEARCH_VISIBLE_STEP
+        ) {
+          searchVisibleCount += SEARCH_VISIBLE_STEP;
+
+          renderResults(allSearchResults);
+
+          setStatus(
+            "✅ " + searchVisibleCount + " gaane dikh rahe hain."
+          );
+
+          return;
+        }
+
+        await loadMoreSearchResults();
+      });
+
+      results.appendChild(loadMore);
+    }
+
+    // SHOW LESS BUTTON
+
+    if (searchVisibleCount > 30) {
+      const showLess = document.createElement("button");
+
+      showLess.type = "button";
+      showLess.className = "load-more-search";
+      showLess.textContent = "⬆ SHOW LESS";
+
+      showLess.addEventListener("click", () => {
+        searchVisibleCount = 30;
+        renderResults(allSearchResults);
+        setStatus("Pehle 30 gaane dikhaye ja rahe hain.");
+      });
+
+      results.appendChild(showLess);
+    }
   }
 
+  // ==========================================
   // RADIO
+  // ==========================================
 
   async function loadRadioSongs() {
     if (radioLoading) return;
@@ -881,10 +1196,15 @@
 
     try {
       const query = input.value.trim() || "Hindi hit songs";
-      const songs = await fetchSongs(query + " songs");
+
+      const radioPage = await fetchSongs(query + " songs");
+      const songs = radioPage.songs;
 
       const currentId = getCurrentSong()?.videoId;
-      const newSongs = songs.filter(song => song.videoId !== currentId);
+
+      const newSongs = songs.filter(
+        song => song.videoId !== currentId
+      );
 
       if (!newSongs.length) {
         radioMode = false;
@@ -898,16 +1218,20 @@
       queueVisibleCount = 5;
 
       playSong(newSongs[0], newSongs, 0);
+
     } catch (error) {
       radioMode = false;
       updateMusicButtons();
       setStatus("Radio error: " + error.message);
+
     } finally {
       radioLoading = false;
     }
   }
 
+  // ==========================================
   // MUSIC CONTROLS
+  // ==========================================
 
   function addControls() {
     if ($("extraMusicControls")) return;
@@ -922,9 +1246,11 @@
 
       <div class="praful-quality-box">
         <label for="qualitySelect">🎬 VIDEO QUALITY</label>
+
         <select id="qualitySelect">
           <option value="auto">⚡ Auto</option>
         </select>
+
         <p class="praful-quality-note">
           Quality options video ke hisaab se badlenge.
           YouTube final playback quality khud control kar sakta hai.
@@ -948,6 +1274,7 @@
     const queue = document.createElement("section");
     queue.id = "queueSection";
     queue.className = "library-section";
+
     queue.innerHTML = `
       <h2>📂 QUEUE</h2>
       <div id="queueResults"></div>
@@ -958,8 +1285,10 @@
     const voice = document.createElement("section");
     voice.id = "voiceInstallSection";
     voice.className = "library-section";
+
     voice.innerHTML = `
       <h2>🎙 VOICE / APP</h2>
+
       <div class="feature-buttons">
         <button id="voiceSearchBtn">🎙</button>
         <button id="installAppBtn" hidden>📱</button>
@@ -972,17 +1301,22 @@
     $("nextBtn").addEventListener("click", playNextSong);
     $("previousBtn").addEventListener("click", playPreviousSong);
 
-    $("qualitySelect").addEventListener("change", changeVideoQuality);
+    $("qualitySelect").addEventListener(
+      "change",
+      changeVideoQuality
+    );
 
     $("shuffleBtn").addEventListener("click", () => {
       shuffleMode = !shuffleMode;
       updateMusicButtons();
+
       setStatus(shuffleMode ? "Shuffle ON." : "Shuffle OFF.");
     });
 
     $("repeatBtn").addEventListener("click", () => {
       repeatMode = !repeatMode;
       updateMusicButtons();
+
       setStatus(repeatMode ? "Repeat ON." : "Repeat OFF.");
     });
 
@@ -990,8 +1324,11 @@
       radioMode = !radioMode;
       updateMusicButtons();
 
-      if (radioMode) loadRadioSongs();
-      else setStatus("Radio OFF.");
+      if (radioMode) {
+        loadRadioSongs();
+      } else {
+        setStatus("Radio OFF.");
+      }
     });
 
     $("lyricsBtn").addEventListener("click", () => {
@@ -1015,8 +1352,15 @@
       searchSongs(input.value);
     });
 
-    $("voiceSearchBtn").addEventListener("click", startVoiceSearch);
-    $("installAppBtn").addEventListener("click", installApp);
+    $("voiceSearchBtn").addEventListener(
+      "click",
+      startVoiceSearch
+    );
+
+    $("installAppBtn").addEventListener(
+      "click",
+      installApp
+    );
   }
 
   function updateMusicButtons() {
@@ -1028,12 +1372,17 @@
       const button = $(id);
       if (!button) return;
 
-      button.textContent = active ? symbol + " ON" : symbol + " OFF";
+      button.textContent = active
+        ? symbol + " ON"
+        : symbol + " OFF";
+
       button.classList.toggle("active", active);
     });
   }
 
+  // ==========================================
   // VOICE SEARCH
+  // ==========================================
 
   function startVoiceSearch() {
     const Recognition =
@@ -1049,7 +1398,9 @@
     voiceRecognition.lang = "hi-IN";
     voiceRecognition.interimResults = false;
 
-    voiceRecognition.onstart = () => setStatus("🎙 Bolna shuru karein.");
+    voiceRecognition.onstart = () => {
+      setStatus("🎙 Bolna shuru karein.");
+    };
 
     voiceRecognition.onresult = event => {
       input.value = event.results[0][0].transcript;
@@ -1071,14 +1422,19 @@
     }
   }
 
+  // ==========================================
   // PWA INSTALL
+  // ==========================================
 
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
     deferredInstallPrompt = event;
 
     const button = $("installAppBtn");
-    if (button) button.hidden = false;
+
+    if (button) {
+      button.hidden = false;
+    }
   });
 
   async function installApp() {
@@ -1088,11 +1444,15 @@
     }
 
     deferredInstallPrompt.prompt();
+
     await deferredInstallPrompt.userChoice;
+
     deferredInstallPrompt = null;
   }
 
+  // ==========================================
   // EVENTS
+  // ==========================================
 
   form.addEventListener("submit", event => {
     event.preventDefault();
@@ -1106,7 +1466,9 @@
     });
   });
 
-  // INIT
+  // ==========================================
+  // INITIALIZE
+  // ==========================================
 
   function initialize() {
     playerElement.hidden = false;
@@ -1131,21 +1493,34 @@
 
 })();
 
-/* PRAFUL MUSIC THEME SYSTEM */
+/* ==========================================
+   PRAFUL MUSIC THEME SYSTEM
+========================================== */
 
 (function () {
   const picker = document.getElementById("prafulTheme");
+
   if (!picker) return;
 
   const themes = [
-    "rainbow", "pink", "red", "blue",
-    "purple", "green", "gold", "neon", "black"
+    "rainbow",
+    "pink",
+    "red",
+    "blue",
+    "purple",
+    "green",
+    "gold",
+    "neon",
+    "black"
   ];
 
   function applyTheme(theme) {
-    if (!themes.includes(theme)) theme = "rainbow";
+    if (!themes.includes(theme)) {
+      theme = "rainbow";
+    }
 
     document.body.setAttribute("data-theme", theme);
+
     picker.value = theme;
 
     try {
@@ -1156,7 +1531,8 @@
   let savedTheme = "rainbow";
 
   try {
-    savedTheme = localStorage.getItem("praful_music_theme") || "rainbow";
+    savedTheme =
+      localStorage.getItem("praful_music_theme") || "rainbow";
   } catch (error) {}
 
   applyTheme(savedTheme);

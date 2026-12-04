@@ -1903,3 +1903,58 @@ footer {
     transition: none;
   }
 }
+
+/* 🌈 GLOW RAINBOW QUEUE BACKGROUND */
+#queueSection,
+.queue-section {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  background: linear-gradient(
+    135deg,
+    #ff005d,
+    #8b00ff,
+    #005dff,
+    #00e5ff,
+    #00ff85,
+    #ffe600,
+    #ff005d
+  ) !important;
+  background-size: 400% 400% !important;
+  animation: queueRainbow 10s ease infinite !important;
+  border: 2px solid rgba(255,255,255,.65) !important;
+  box-shadow:
+    0 0 15px #ff00a8,
+    0 0 30px #7b00ff,
+    0 0 45px #00eaff !important;
+  border-radius: 20px !important;
+}
+
+#queueSection::before,
+.queue-section::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background: conic-gradient(
+    #ff005d,
+    #ffae00,
+    #00ff85,
+    #00d9ff,
+    #8b00ff,
+    #ff005d
+  );
+  filter: blur(45px);
+  opacity: .55;
+  animation: queueGlow 8s linear infinite;
+}
+
+@keyframes queueRainbow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes queueGlow {
+  to { transform: rotate(360deg); }
+}

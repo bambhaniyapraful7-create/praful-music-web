@@ -1041,3 +1041,39 @@
   initialize();
 
 })();
+
+
+/* PRAFUL MUSIC THEME SYSTEM */
+
+(function () {
+  const picker = document.getElementById("prafulTheme");
+  if (!picker) return;
+
+  const themes = [
+    "rainbow", "pink", "red", "blue",
+    "purple", "green", "gold", "neon", "black"
+  ];
+
+  function applyTheme(theme) {
+    if (!themes.includes(theme)) theme = "rainbow";
+
+    document.body.setAttribute("data-theme", theme);
+    picker.value = theme;
+
+    try {
+      localStorage.setItem("praful_music_theme", theme);
+    } catch (error) {}
+  }
+
+  let savedTheme = "rainbow";
+
+  try {
+    savedTheme = localStorage.getItem("praful_music_theme") || "rainbow";
+  } catch (error) {}
+
+  applyTheme(savedTheme);
+
+  picker.addEventListener("change", function () {
+    applyTheme(this.value);
+  });
+})();

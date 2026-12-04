@@ -1191,3 +1191,152 @@ footer span {
   0% { background-position: 0% 50%; }
   100% { background-position: 250% 50%; }
 }
+
+
+
+/* PRAFUL MUSIC - RAINBOW PREMIUM CSS */
+
+:root {
+  --rainbow: linear-gradient(
+    90deg,
+    #ff1744,
+    #ff9100,
+    #ffee00,
+    #00e676,
+    #00b0ff,
+    #7c4dff,
+    #ff00cc,
+    #ff1744
+  );
+}
+
+/* RAINBOW BRAND TITLE */
+h1,
+.hero h1,
+header h1 {
+  background: var(--rainbow);
+  background-size: 400% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbowFlow 7s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(255, 49, 95, .35));
+  font-weight: 900;
+}
+
+/* SEARCH DISCOVER LISTEN */
+.hero p,
+.tagline,
+.subtitle {
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px #ff315f;
+}
+
+/* ANIMATED BACKGROUND */
+body {
+  background-color: #100812;
+  background-image:
+    radial-gradient(circle at 10% 10%, #ff174422, transparent 35%),
+    radial-gradient(circle at 90% 20%, #7c4dff22, transparent 35%),
+    radial-gradient(circle at 50% 90%, #00b0ff18, transparent 40%);
+}
+
+/* GLASS MUSIC CARDS */
+.video-card,
+.library-section,
+.player-section,
+#queueSection {
+  background: rgba(255, 255, 255, .055);
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, .35),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 15px 35px #ff315f33;
+}
+
+/* 3D PREMIUM BUTTONS */
+button {
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 13px;
+  background: linear-gradient(135deg,#ff315f,#8b2cff);
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 5px 0 #5b174d;
+  transition: transform .2s, box-shadow .2s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px #ff315f66;
+}
+
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #5b174d;
+}
+
+/* SEARCH INPUT */
+#searchInput {
+  border: 2px solid transparent;
+  border-radius: 15px;
+  background:
+    linear-gradient(#16070d,#16070d) padding-box,
+    var(--rainbow) border-box;
+  color: white;
+  box-shadow: 0 0 18px #ff315f22;
+}
+
+#searchInput:focus {
+  outline: none;
+  box-shadow: 0 0 22px #ff315f88;
+}
+
+/* RAINBOW ANIMATION */
+@keyframes rainbowFlow {
+  from { background-position: 0% center; }
+  to { background-position: 400% center; }
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rainbow);
+  border-radius: 20px;
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+  .video-card,
+  .library-section {
+    border-radius: 15px;
+  }
+
+  h1,
+  .hero h1,
+  header h1 {
+    font-size: clamp(22px, 7vw, 34px);
+  }
+}
+
+/* REDUCE MOTION ACCESSIBILITY */
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

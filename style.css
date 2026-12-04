@@ -1538,3 +1538,102 @@ h1, h2 {
   body { animation: none; }
   button { transition: none; }
 }
+
+
+/* PRAFUL MUSIC MULTI THEMES */
+
+body {
+  --theme1: #ff315f;
+  --theme2: #9b35ff;
+  --theme3: #00c8ff;
+  background:
+    radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--theme1) 30%, transparent), transparent 40%),
+    radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--theme2) 30%, transparent), transparent 40%),
+    radial-gradient(circle at 50% 90%, color-mix(in srgb, var(--theme3) 25%, transparent), transparent 45%),
+    #10030c;
+  background-attachment: fixed;
+  transition: background 0.5s ease;
+}
+
+body[data-theme="rainbow"] {
+  --theme1: #ff315f;
+  --theme2: #9b35ff;
+  --theme3: #00c8ff;
+}
+
+body[data-theme="pink"] {
+  --theme1: #ff1493;
+  --theme2: #ff69b4;
+  --theme3: #ff8fb1;
+}
+
+body[data-theme="red"] {
+  --theme1: #ff0000;
+  --theme2: #b00020;
+  --theme3: #ff5252;
+}
+
+body[data-theme="blue"] {
+  --theme1: #007bff;
+  --theme2: #00c8ff;
+  --theme3: #003cff;
+}
+
+body[data-theme="purple"] {
+  --theme1: #8a2be2;
+  --theme2: #d000ff;
+  --theme3: #5e17eb;
+}
+
+body[data-theme="green"] {
+  --theme1: #00e676;
+  --theme2: #00a86b;
+  --theme3: #aaff00;
+}
+
+body[data-theme="gold"] {
+  --theme1: #ffd700;
+  --theme2: #ff8c00;
+  --theme3: #fff176;
+}
+
+body[data-theme="neon"] {
+  --theme1: #00ffff;
+  --theme2: #ff00ff;
+  --theme3: #39ff14;
+}
+
+body[data-theme="black"] {
+  --theme1: #555555;
+  --theme2: #222222;
+  --theme3: #777777;
+}
+
+/* THEME SELECTOR */
+
+.praful-theme-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  color: white;
+  font-weight: 800;
+}
+
+.praful-theme-box select {
+  background: #1c1025;
+  color: white;
+  border: 1px solid var(--theme1);
+  border-radius: 12px;
+  padding: 11px 15px;
+  font-weight: bold;
+  outline: none;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--theme1) 45%, transparent);
+}
+
+.praful-theme-box option {
+  background: #160d20;
+  color: white;
+}

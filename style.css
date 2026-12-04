@@ -1453,3 +1453,88 @@ button:active {
     animation: none;
   }
 }
+
+
+
+/* PRAFUL MUSIC - VIP RAINBOW BACKGROUND */
+
+:root {
+  --bg: #10030c;
+  --pink: #ff315f;
+  --purple: #9b35ff;
+  --blue: #00c8ff;
+}
+
+html {
+  min-height: 100%;
+  background: #10030c;
+}
+
+body {
+  min-height: 100vh;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 15% 15%, #ff315f44, transparent 38%),
+    radial-gradient(ellipse at 85% 20%, #8b2cff44, transparent 38%),
+    radial-gradient(ellipse at 50% 90%, #00c8ff33, transparent 42%),
+    linear-gradient(135deg, #10030c, #19051f, #080b20, #180611);
+  background-size: 200% 200%;
+  animation: rainbowBG 14s ease infinite;
+  overflow-x: hidden;
+}
+
+@keyframes rainbowBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* GLASS MUSIC CARDS */
+
+.card,
+.song-card,
+.player-section,
+.panel,
+section {
+  background: rgba(255,255,255,0.055);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 30px #0005;
+}
+
+/* RAINBOW GLOW BUTTONS */
+
+button {
+  border: 1px solid #ff8fb177;
+  border-radius: 14px;
+  color: white;
+  background: linear-gradient(120deg,
+    #ff315f, #a52cff, #087cff);
+  background-size: 200% 200%;
+  box-shadow: 0 0 14px #ff315f55;
+  transition: .25s ease;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.03);
+  background-position: 100% 50%;
+  box-shadow: 0 0 24px #ff315f99;
+}
+
+/* GLOW HEADINGS */
+
+h1, h2 {
+  text-shadow:
+    0 0 8px #ff315f,
+    0 0 18px #a52cff,
+    0 0 28px #087cff;
+}
+
+/* REDUCE MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+  button { transition: none; }
+}

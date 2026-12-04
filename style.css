@@ -1958,3 +1958,26 @@ footer {
 @keyframes queueGlow {
   to { transform: rotate(360deg); }
 }
+/* 🌈 QUEUE LOAD MORE GLOW */
+.load-more-queue {
+  display: block;
+  width: 90%;
+  margin: 18px auto;
+  padding: 14px;
+  border: 2px solid white;
+  border-radius: 30px;
+  color: white;
+  font-weight: 900;
+  background: linear-gradient(
+    90deg,
+    #ff005d,
+    #8b00ff,
+    #008cff,
+    #00e5a0,
+    #ff005d
+  );
+  background-size: 300% 300%;
+  animation: queueRainbow 4s linear infinite;
+  box-shadow: 0 0 15px #ff00cc, 0 0 25px #00d9ff;
+  cursor: pointer;
+}

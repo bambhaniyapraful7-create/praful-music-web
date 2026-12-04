@@ -1340,3 +1340,116 @@ button:active {
     transition-duration: .01ms !important;
   }
 }
+
+
+
+/* PRAFUL MUSIC - RAINBOW EQUALIZER */
+
+:root {
+  --ink: #ffffff;
+  --ink-2: #ff315f;
+  --ink-3: #4ff8ff;
+}
+
+.fx-equalizer {
+  font-family: "Arial", sans-serif;
+  font-size: clamp(20px, 4vw, 34px);
+  font-weight: 900;
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: nowrap;
+  gap: clamp(2px, 1vw, 7px);
+  padding: 48px 5px 12px;
+  width: 100%;
+  text-align: center;
+  overflow: visible;
+}
+
+.fx-equalizer b {
+  position: relative;
+  display: inline-block;
+  font-weight: 900;
+  animation: fx-eqbounce 1.9s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -.21s);
+}
+
+.fx-equalizer b::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 120%;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    #ff315f,
+    #ff8f00,
+    #ffee00,
+    #00e676,
+    #00b0ff,
+    #9c27ff
+  );
+  box-shadow: 0 0 12px #ff315f;
+  animation: fx-eqbar 1.9s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -.21s);
+}
+
+.fx-equalizer .fx-space {
+  width: 8px;
+  animation: none;
+}
+
+.fx-equalizer .fx-space::before {
+  display: none;
+}
+
+.fx-tagline {
+  text-align: center;
+  font-size: clamp(10px, 2.5vw, 14px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow: 0 0 12px #ff315f;
+  margin-top: 5px;
+}
+
+@keyframes fx-eqbar {
+  0%, 100% { height: 7px; bottom: -7px; }
+  20% { height: 34px; bottom: -34px; }
+  40% { height: 15px; bottom: -15px; }
+  60% { height: 44px; bottom: -44px; }
+  80% { height: 22px; bottom: -22px; }
+}
+
+@keyframes fx-eqbounce {
+  0%, 100% {
+    transform: translateY(-7px);
+    color: #ff8fb1;
+  }
+  20% {
+    transform: translateY(-34px);
+    color: #ff315f;
+  }
+  40% {
+    transform: translateY(-15px);
+    color: #4ff8ff;
+  }
+  60% {
+    transform: translateY(-44px);
+    color: #ffffff;
+    text-shadow: 0 0 16px #ff315f;
+  }
+  80% {
+    transform: translateY(-22px);
+    color: #b388ff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-equalizer b,
+  .fx-equalizer b::before {
+    animation: none;
+  }
+}

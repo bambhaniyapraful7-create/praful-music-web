@@ -1,4 +1,3 @@
-
 /* =========================================================
    PRAFUL BAMBHANIYA KI MUSIC WEB
    CLEAN COMPLETE APP.JS
@@ -40,6 +39,7 @@
   let radioLoading = false;
 
   let ytPlayer = null;
+  let playerReady = false;
   let pendingVideoId = null;
   let searchRequestNumber = 0;
   let deferredInstallPrompt = null;
@@ -128,9 +128,26 @@
   // ---------------------------------------------------------
 
   function loadYouTubeAPI() {
-    if (window.YT?.Player) {
+    if (window.YT && window.YT.Player) {
       createYouTubePlayer();
       return;
+    }
+
+    // Callback must be registered BEFORE the API script is inserted.
+    if (!window.prafulYTCallbackSet) {
+      window.prafulYTCallbackSet = true;
+      const previousCallback = window.onYouTubeIframeAPIReady;
+
+      window.onYouTubeIframeAPIReady = () => {
+        if (typeof previousCallback === "function") {
+          try {
+            previousCallback();
+          } catch (error) {
+            console.warn("Previous YouTube API callback failed:", error);
+          }
+        }
+        createYouTubePlayer();
+      };
     }
 
     if (!$("youtubeIframeAPI")) {
@@ -138,59 +155,70 @@
       script.id = "youtubeIframeAPI";
       script.src = "https://www.youtube.com/iframe_api";
       script.async = true;
-      document.head.appendChild(script);
-    }
-
-    if (!window.prafulYTCallbackSet) {
-      window.prafulYTCallbackSet = true;
-
-      const previousCallback = window.onYouTubeIframeAPIReady;
-
-      window.onYouTubeIframeAPIReady = () => {
-        if (typeof previousCallback === "function") {
-          previousCallback();
-        }
-        createYouTubePlayer();
+      script.onerror = () => {
+        setStatus("YouTube Player API load nahi hui. Page refresh karke try karein.");
       };
+      document.head.appendChild(script);
     }
   }
 
   function createYouTubePlayer() {
-    if (ytPlayer || !window.YT?.Player) return;
+    if (ytPlayer || !window.YT || !window.YT.Player) return;
 
     try {
-      ytPlayer = new YT.Player("player", {
+      ytPlayer = new window.YT.Player("player", {
         playerVars: {
           autoplay: 1,
           playsinline: 1,
-          rel: 0
+          rel: 0,
+          enablejsapi: 1,
+          origin: window.location.origin
         },
         events: {
           onReady: () => {
+            playerReady = true;
+
             if (pendingVideoId) {
               ytPlayer.loadVideoById(pendingVideoId);
             }
           },
 
           onStateChange: event => {
-            if (event.data === YT.PlayerState.ENDED) {
+            if (event.data === window.YT.PlayerState.ENDED) {
               handleSongEnded();
             }
           },
 
           onError: event => {
             console.error("YouTube Player Error:", event.data);
-            setStatus("Video play nahi hua. Agla gaana try karein.");
 
-            if (playbackQueue.length > 1 || radioMode) {
+            const messages = {
+              2: "Video ID galat hai.",
+              5: "YouTube HTML5 player error.",
+              100: "Video unavailable, private ya delete ho chuka hai.",
+              101: "Video owner ne embedding band ki hai.",
+              150: "Video owner ne embedding band ki hai.",
+              153: "YouTube ko referrer nahi mila. Website HTTPS par kholein."
+            };
+
+            setStatus("❌ " + (messages[event.data] ||
+              "Video play nahi hua. Agla gaana try karein."));
+
+            // Embedding-disabled videos cannot be played in an embedded player.
+            if (
+              (playbackQueue.length > 1 || radioMode) &&
+              [100, 101, 150].includes(event.data)
+            ) {
               playNextSong();
             }
           }
         }
       });
     } catch (error) {
-      console.error(error);
-      setStatus("YouTube Player load nahi ho saka.");
+      console.error("YouTube Player create error:", error);
+      ytPlayer = null;
+      playerReady = false;
+      setStatus("YouTube Player load nahi ho saka. HTML mein #player element check karein.");
     }
   }
 
@@ -224,7 +252,9 @@
 
     loadYouTubeAPI();
 
-    if (ytPlayer?.loadVideoById) {
+    // Player ready hone ke baad hi video load karein.
+    // Agar player abhi load ho raha hai, pendingVideoId onReady mein chalega.
+    if (playerReady && ytPlayer?.loadVideoById) {
       ytPlayer.loadVideoById(song.videoId);
     }
 
@@ -294,8 +324,10 @@
       return;
     }
 
-    if (ytPlayer?.getCurrentTime &&
-        ytPlayer.getCurrentTime() > 3) {
+    if (
+      ytPlayer?.getCurrentTime &&
+      ytPlayer.getCurrentTime() > 3
+    ) {
       ytPlayer.seekTo(0, true);
       return;
     }
@@ -456,8 +488,10 @@
   // ---------------------------------------------------------
 
   async function fetchSongs(query, maxResults = 25) {
-    if (!API_KEY ||
-        API_KEY === "PASTE_YOUR_NEW_API_KEY_HERE") {
+    if (
+      !API_KEY ||
+      API_KEY === "PASTE_YOUR_NEW_API_KEY_HERE"
+    ) {
       throw new Error("config.js mein YouTube API key check karein.");
     }
 

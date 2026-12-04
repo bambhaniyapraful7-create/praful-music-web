@@ -1,9 +1,8 @@
 
 /* =========================================================
-   PRAFUL MUSIC WEB
-   PLAYER FIXED VERSION
-   SEARCH • PLAYER • QUEUE • RADIO
-   NEXT • PREVIOUS • SHUFFLE • REPEAT
+   PRAFUL MUSIC WEB - 3D PREMIUM PLAYER
+   SEARCH • PLAYER • 3D EFFECT • QUALITY CONTROL
+   QUEUE • RADIO • NEXT • PREVIOUS • SHUFFLE • REPEAT
 ========================================================= */
 
 (() => {
@@ -41,6 +40,20 @@
   let voiceRecognition = null;
   let deferredInstallPrompt = null;
 
+  const QUALITY_LEVELS = {
+    highres: "2160p / High Resolution",
+    hd2160: "2160p",
+    hd1440: "1440p",
+    hd1080: "1080p Full HD",
+    hd720: "720p HD",
+    large: "480p",
+    medium: "360p",
+    small: "240p",
+    tiny: "144p"
+  };
+
+  // STATUS
+
   function setStatus(message) {
     statusBox.textContent = message;
   }
@@ -74,6 +87,162 @@
     button.setAttribute("aria-label", title);
     button.addEventListener("click", action);
     return button;
+  }
+
+  // 3D PLAYER DESIGN
+
+  function add3DPlayerDesign() {
+    if ($("praful3DPlayerStyle")) return;
+
+    const style = document.createElement("style");
+    style.id = "praful3DPlayerStyle";
+
+    style.textContent = `
+      .praful-3d-player {
+        position: relative !important;
+        isolation: isolate;
+        perspective: 1200px;
+        padding: 5px;
+        margin: 14px auto;
+        border-radius: 22px;
+        background: linear-gradient(
+          135deg,
+          #ff315f,
+          #8b2cff,
+          #ff8fb1,
+          #ff315f
+        );
+        background-size: 300% 300%;
+        animation: praful3DGlow 7s ease infinite;
+        box-shadow:
+          0 0 14px rgba(255,49,95,.45),
+          0 0 35px rgba(139,44,255,.25),
+          0 18px 45px rgba(0,0,0,.5);
+        transform-style: preserve-3d;
+      }
+
+      .praful-3d-player::before {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        border-radius: 26px;
+        background: linear-gradient(
+          135deg,
+          #ff315f,
+          #8b2cff,
+          #ff8fb1
+        );
+        filter: blur(17px);
+        opacity: .35;
+        z-index: -1;
+        animation: praful3DPulse 3s ease-in-out infinite;
+      }
+
+      .praful-3d-player #player {
+        position: relative !important;
+        z-index: 1;
+        width: 100% !important;
+        aspect-ratio: 16 / 9 !important;
+        overflow: hidden;
+        border-radius: 17px;
+        background: #000;
+      }
+
+      .praful-3d-player iframe {
+        width: 100% !important;
+        height: 100% !important;
+        border: 0 !important;
+        border-radius: 17px !important;
+      }
+
+      .praful-quality-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 13px;
+        margin: 12px 0;
+        border: 1px solid rgba(255,143,177,.35);
+        border-radius: 15px;
+        background: rgba(255,49,95,.08);
+      }
+
+      .praful-quality-box label {
+        font-weight: 700;
+        color: inherit;
+      }
+
+      .praful-quality-box select {
+        min-width: 150px;
+        max-width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #ff315f;
+        border-radius: 12px;
+        background: #16070d;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        outline: none;
+      }
+
+      .praful-quality-note {
+        width: 100%;
+        margin: 0;
+        font-size: 12px;
+        opacity: .75;
+        line-height: 1.5;
+      }
+
+      @keyframes praful3DGlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      @keyframes praful3DPulse {
+        0%, 100% { opacity: .22; }
+        50% { opacity: .55; }
+      }
+
+      @media(max-width:600px) {
+        .praful-3d-player {
+          border-radius: 16px;
+          padding: 4px;
+        }
+
+        .praful-3d-player #player,
+        .praful-3d-player iframe {
+          border-radius: 12px !important;
+        }
+
+        .praful-quality-box {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .praful-quality-box select {
+          width: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .praful-3d-player,
+        .praful-3d-player::before {
+          animation: none;
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+
+    const playerWrap =
+      playerElement.closest(".player-wrap") ||
+      playerElement.parentElement;
+
+    if (playerWrap) {
+      playerWrap.classList.add("praful-3d-player");
+    }
   }
 
   // YOUTUBE API
@@ -123,6 +292,7 @@
       ytPlayer = new YT.Player("player", {
         width: "100%",
         height: "100%",
+
         playerVars: {
           autoplay: 1,
           playsinline: 1,
@@ -139,6 +309,8 @@
             if (pendingVideoId) {
               ytPlayer.loadVideoById(pendingVideoId);
             }
+
+            refreshQualityOptions();
           },
 
           onStateChange: event => {
@@ -147,6 +319,16 @@
               event.data === YT.PlayerState.ENDED
             ) {
               handleSongEnded();
+            }
+
+            if (
+              window.YT &&
+              (
+                event.data === YT.PlayerState.PLAYING ||
+                event.data === YT.PlayerState.CUED
+              )
+            ) {
+              refreshQualityOptions();
             }
           },
 
@@ -184,6 +366,88 @@
     }
   }
 
+  // QUALITY CONTROL
+
+  function refreshQualityOptions() {
+    const select = $("qualitySelect");
+    if (!select || !playerReady || !ytPlayer) return;
+
+    let available = [];
+
+    try {
+      available = ytPlayer.getAvailableQualityLevels() || [];
+    } catch (error) {
+      console.warn("Quality list unavailable:", error);
+    }
+
+    const previousValue = select.value;
+    select.replaceChildren();
+
+    const autoOption = document.createElement("option");
+    autoOption.value = "auto";
+    autoOption.textContent = "⚡ Auto";
+    select.appendChild(autoOption);
+
+    available.forEach(level => {
+      if (!QUALITY_LEVELS[level]) return;
+
+      const option = document.createElement("option");
+      option.value = level;
+      option.textContent = QUALITY_LEVELS[level];
+      select.appendChild(option);
+    });
+
+    if (
+      previousValue !== "auto" &&
+      available.includes(previousValue)
+    ) {
+      select.value = previousValue;
+    } else {
+      select.value = "auto";
+    }
+  }
+
+  function changeVideoQuality() {
+    const select = $("qualitySelect");
+    if (!select || !playerReady || !ytPlayer) {
+      setStatus("Pehle video play karein.");
+      return;
+    }
+
+    const quality = select.value;
+
+    if (quality === "auto") {
+      setStatus("⚡ Auto quality selected. YouTube quality khud choose karega.");
+      return;
+    }
+
+    let available = [];
+
+    try {
+      available = ytPlayer.getAvailableQualityLevels() || [];
+    } catch (error) {
+      console.warn(error);
+    }
+
+    if (!available.includes(quality)) {
+      setStatus("Ye quality is video mein available nahi hai.");
+      refreshQualityOptions();
+      return;
+    }
+
+    try {
+      ytPlayer.setPlaybackQuality(quality);
+
+      setStatus(
+        "🎚 " + QUALITY_LEVELS[quality] +
+        " quality ka request bheja gaya. YouTube ise ignore bhi kar sakta hai."
+      );
+    } catch (error) {
+      console.error(error);
+      setStatus("Quality change request available nahi hai.");
+    }
+  }
+
   // PLAY SONG
 
   function playSong(song, queue = null, index = 0) {
@@ -209,6 +473,7 @@
       placeholder.style.display = "none";
     }
 
+    add3DPlayerDesign();
     loadYouTubeAPI();
 
     if (playerReady && ytPlayer) {
@@ -270,7 +535,11 @@
   function playPreviousSong() {
     if (!playbackQueue.length) return;
 
-    if (playerReady && ytPlayer.getCurrentTime() > 3) {
+    if (
+      playerReady &&
+      ytPlayer &&
+      ytPlayer.getCurrentTime() > 3
+    ) {
       ytPlayer.seekTo(0, true);
       return;
     }
@@ -552,6 +821,8 @@
   // MUSIC CONTROLS
 
   function addControls() {
+    if ($("extraMusicControls")) return;
+
     const panel = document.createElement("section");
     panel.id = "extraMusicControls";
     panel.className = "library-section";
@@ -559,6 +830,18 @@
     panel.innerHTML = `
       <h2>🎛 MUSIC CONTROL</h2>
       <p id="nowPlayingTitle">♫ Nothing playing</p>
+
+      <div class="praful-quality-box">
+        <label for="qualitySelect">🎬 VIDEO QUALITY</label>
+        <select id="qualitySelect">
+          <option value="auto">⚡ Auto</option>
+        </select>
+        <p class="praful-quality-note">
+          Quality options video ke hisaab se badlenge.
+          YouTube final playback quality khud control kar sakta hai.
+        </p>
+      </div>
+
       <div class="feature-buttons">
         <button id="radioBtn">📻 OFF</button>
         <button id="previousBtn">⏮</button>
@@ -599,6 +882,8 @@
 
     $("nextBtn").addEventListener("click", playNextSong);
     $("previousBtn").addEventListener("click", playPreviousSong);
+
+    $("qualitySelect").addEventListener("change", changeVideoQuality);
 
     $("shuffleBtn").addEventListener("click", () => {
       shuffleMode = !shuffleMode;
@@ -744,12 +1029,12 @@
       placeholder.hidden = false;
     }
 
+    add3DPlayerDesign();
     addControls();
     renderQueue();
     updateMusicButtons();
     updateNowPlaying();
 
-    // Player API loads when the user selects a song.
     setStatus("🔍 Gaana search karne ke liye upar likhein.");
   }
 

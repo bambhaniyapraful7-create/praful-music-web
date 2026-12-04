@@ -1637,3 +1637,269 @@ body[data-theme="black"] {
   background: #160d20;
   color: white;
 }
+
+
+/* =========================================
+   PRAFUL MUSIC - COMPLETE 9 THEME OVERRIDE
+========================================= */
+
+body {
+  --bg: #10030c;
+  --bg2: #19051f;
+  --panel: rgba(38, 13, 27, .90);
+  --panel2: rgba(61, 19, 40, .88);
+  --card: rgba(49, 17, 34, .95);
+  --input: #16070d;
+  --chip: #49162d;
+  --line: rgba(255, 91, 139, .3);
+  --text: #fff4f7;
+  --muted: #d3a6b6;
+  --accent: #ff315f;
+  --pink: #ff8fb1;
+  --button-text: #fff;
+  --theme1: #ff315f;
+  --theme2: #9b35ff;
+  --theme3: #00c8ff;
+  --shadow: rgba(0,0,0,.4);
+
+  background:
+    radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--theme1) 28%, transparent), transparent 40%),
+    radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--theme2) 25%, transparent), transparent 40%),
+    radial-gradient(circle at 50% 90%, color-mix(in srgb, var(--theme3) 20%, transparent), transparent 45%),
+    linear-gradient(135deg, var(--bg), var(--bg2)) !important;
+
+  background-attachment: fixed !important;
+  background-size: 200% 200%;
+  color: var(--text) !important;
+  transition: background .4s ease, color .4s ease;
+}
+
+/* RAINBOW */
+body[data-theme="rainbow"] {
+  --bg: #10030c;
+  --bg2: #19051f;
+  --accent: #ff315f;
+  --pink: #ff8fb1;
+  --theme1: #ff315f;
+  --theme2: #9b35ff;
+  --theme3: #00c8ff;
+}
+
+/* PINK */
+body[data-theme="pink"] {
+  --bg: #200515;
+  --bg2: #3a0925;
+  --accent: #ff1493;
+  --pink: #ff8fb1;
+  --theme1: #ff1493;
+  --theme2: #ff69b4;
+  --theme3: #ffb6d9;
+}
+
+/* RED */
+body[data-theme="red"] {
+  --bg: #180306;
+  --bg2: #35060d;
+  --accent: #ff2020;
+  --pink: #ff7777;
+  --theme1: #ff0000;
+  --theme2: #b00020;
+  --theme3: #ff5252;
+}
+
+/* BLUE */
+body[data-theme="blue"] {
+  --bg: #061020;
+  --bg2: #091a30;
+  --accent: #38a9ff;
+  --pink: #80d8ff;
+  --theme1: #007bff;
+  --theme2: #00c8ff;
+  --theme3: #003cff;
+}
+
+/* PURPLE */
+body[data-theme="purple"] {
+  --bg: #100820;
+  --bg2: #25103d;
+  --accent: #c084fc;
+  --pink: #e2b5ff;
+  --theme1: #8a2be2;
+  --theme2: #d000ff;
+  --theme3: #5e17eb;
+}
+
+/* GREEN */
+body[data-theme="green"] {
+  --bg: #06150d;
+  --bg2: #0b2918;
+  --accent: #35d879;
+  --pink: #9af0b5;
+  --theme1: #00e676;
+  --theme2: #00a86b;
+  --theme3: #aaff00;
+}
+
+/* GOLD */
+body[data-theme="gold"] {
+  --bg: #171004;
+  --bg2: #302006;
+  --accent: #f5bd36;
+  --pink: #ffe08a;
+  --theme1: #ffd700;
+  --theme2: #ff8c00;
+  --theme3: #fff176;
+}
+
+/* NEON */
+body[data-theme="neon"] {
+  --bg: #030b12;
+  --bg2: #101020;
+  --accent: #00ffff;
+  --pink: #ff00ff;
+  --theme1: #00ffff;
+  --theme2: #ff00ff;
+  --theme3: #39ff14;
+}
+
+/* BLACK */
+body[data-theme="black"] {
+  --bg: #050505;
+  --bg2: #151515;
+  --accent: #999999;
+  --pink: #cccccc;
+  --theme1: #555555;
+  --theme2: #222222;
+  --theme3: #777777;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(
+    135deg,
+    var(--theme1),
+    var(--theme2),
+    var(--theme3)
+  ) !important;
+  transition: background .4s ease;
+}
+
+/* PANELS */
+.search-panel,
+.player-section,
+.results-section,
+.library-section,
+#queueSection,
+#extraMusicControls,
+#voiceInstallSection {
+  background: var(--panel) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text) !important;
+}
+
+/* CARDS */
+.video-card,
+.queue-item {
+  background: var(--card) !important;
+  border-color: var(--line) !important;
+  color: var(--text) !important;
+}
+
+/* BUTTONS */
+button {
+  background: linear-gradient(
+    120deg,
+    var(--accent),
+    var(--pink)
+  ) !important;
+  color: var(--button-text) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 5px 18px var(--line);
+}
+
+/* SEARCH */
+#searchInput {
+  background: var(--input) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--accent) !important;
+}
+
+#searchInput::placeholder {
+  color: var(--muted);
+}
+
+/* SEARCH CHIPS */
+.search-chips button {
+  background: var(--chip) !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+
+/* THEME SELECTOR */
+.praful-theme-box {
+  color: white;
+}
+
+.praful-theme-box select,
+#qualitySelect {
+  background: var(--panel2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--accent) !important;
+  box-shadow: 0 0 16px var(--line);
+}
+
+.praful-theme-box option,
+#qualitySelect option {
+  background: var(--bg2);
+  color: var(--text);
+}
+
+/* HEADINGS */
+h1, h2, h3 {
+  color: var(--text);
+}
+
+#status,
+.video-card p,
+footer {
+  color: var(--muted);
+}
+
+/* PLAYER GLOW */
+.player-wrap,
+.praful-3d-player {
+  border-color: var(--accent) !important;
+  box-shadow:
+    0 0 14px var(--line),
+    0 0 30px color-mix(in srgb, var(--theme2) 35%, transparent);
+}
+
+/* EQUALIZER */
+.fx-tagline {
+  text-shadow: 0 0 12px var(--accent);
+}
+
+/* RESULTS GRID */
+#results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+@media(max-width:480px) {
+  #results {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FOOTER */
+footer {
+  border-color: var(--line);
+}
+
+/* ACCESSIBILITY */
+@media(prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}

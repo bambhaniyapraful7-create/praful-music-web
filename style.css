@@ -891,3 +891,366 @@ footer a:hover {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* =====================================================
+   PRAFUL MUSIC V3 — ULTRA PREMIUM CSS
+   ONLY CSS | NO HTML | NO JAVASCRIPT
+===================================================== */
+
+/* 1. ADVANCED NEON BACKGROUND */
+
+body {
+  background-image:
+    radial-gradient(ellipse at 0% 0%, rgba(255,0,150,.18), transparent 40%),
+    radial-gradient(ellipse at 100% 20%, rgba(0,200,255,.15), transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(150,0,255,.15), transparent 45%);
+  background-attachment: fixed;
+}
+
+body::before {
+  filter: blur(110px);
+  opacity: .16;
+  animation: backgroundRainbow 18s linear infinite;
+}
+
+body::after {
+  animation: premiumBackground 12s ease-in-out infinite alternate;
+}
+
+@keyframes premiumBackground {
+  0% { transform: scale(1) translate(0,0); }
+  100% { transform: scale(1.12) translate(15px,-15px); }
+}
+
+/* 2. PREMIUM GLASS HEADER */
+
+header {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.12),
+    rgba(255,255,255,.015)
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow:
+    0 15px 45px rgba(0,0,0,.45),
+    0 0 20px var(--accent);
+  transition: .4s ease;
+}
+
+header:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 20px 45px rgba(0,0,0,.5),
+    0 0 25px var(--accent),
+    0 0 45px var(--pink);
+}
+
+/* 3. 3D RAINBOW TITLE */
+
+header h1 {
+  filter: drop-shadow(0 0 15px var(--accent));
+  animation:
+    rainbowText 5s linear infinite,
+    titleFloating 4s ease-in-out infinite;
+}
+
+@keyframes titleFloating {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* 4. PREMIUM SEARCH */
+
+#searchForm {
+  padding: 7px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,.15);
+  box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+
+#searchInput {
+  background: rgba(0,0,0,.25);
+  border: 1px solid var(--accent);
+  transition: .35s ease;
+}
+
+#searchInput:focus {
+  transform: scale(1.015);
+  box-shadow:
+    0 0 15px var(--accent),
+    0 0 30px var(--pink);
+}
+
+/* 5. ULTRA PREMIUM BUTTONS */
+
+button {
+  border: 1px solid rgba(255,255,255,.4);
+  position: relative;
+  overflow: hidden;
+  transition: .3s ease;
+}
+
+button:hover {
+  transform: translateY(-4px) scale(1.035);
+  filter: brightness(1.2);
+  box-shadow:
+    0 8px 20px rgba(0,0,0,.35),
+    0 0 18px var(--accent),
+    0 0 35px var(--pink);
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+/* 6. 3D MUSIC CARDS */
+
+.video-card {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.11),
+    rgba(255,255,255,.025)
+  );
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,.17);
+  box-shadow: 0 12px 30px rgba(0,0,0,.4);
+  transform-style: preserve-3d;
+  transition: .4s ease;
+}
+
+.video-card:hover {
+  transform: perspective(900px) translateY(-9px) scale(1.025);
+  border-color: var(--accent);
+  box-shadow:
+    0 18px 40px rgba(0,0,0,.5),
+    0 0 18px var(--accent),
+    0 0 35px var(--pink);
+}
+
+.video-card img {
+  transition: transform .6s ease, filter .4s ease;
+}
+
+.video-card:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.15) saturate(1.2);
+}
+
+/* 7. RAINBOW CARD BORDER */
+
+.video-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--rainbow);
+  background-size: 300% 300%;
+  animation: rainbowButton 5s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.video-card:hover::after {
+  opacity: 1;
+}
+
+/* 8. PREMIUM PLAYER */
+
+.player-section {
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.10),
+    rgba(255,255,255,.02)
+  );
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.4),
+    0 0 18px var(--accent);
+  transition: .4s ease;
+}
+
+.player-section:hover {
+  box-shadow:
+    0 20px 45px rgba(0,0,0,.5),
+    0 0 25px var(--accent),
+    0 0 45px var(--pink);
+}
+
+.praful-3d-player {
+  box-shadow:
+    0 0 15px var(--accent),
+    0 0 35px var(--pink),
+    0 20px 45px rgba(0,0,0,.6);
+}
+
+/* 9. PREMIUM LIBRARY */
+
+.library-section {
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.09),
+    rgba(255,255,255,.02)
+  );
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.17);
+  box-shadow: 0 15px 35px rgba(0,0,0,.35);
+  transition: .35s ease;
+}
+
+.library-section:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 25px var(--accent);
+}
+
+/* 10. NOW PLAYING ANIMATION */
+
+#nowPlayingTitle {
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  animation: musicPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%,100% {
+    box-shadow: 0 0 6px var(--accent);
+  }
+  50% {
+    box-shadow: 0 0 22px var(--pink);
+  }
+}
+
+/* 11. PREMIUM QUEUE */
+
+.queue-item {
+  background: linear-gradient(
+    110deg,
+    rgba(255,255,255,.10),
+    rgba(255,255,255,.025)
+  );
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.13);
+  transition: .3s ease;
+}
+
+.queue-item:hover {
+  transform: translateX(6px);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px var(--accent);
+}
+
+.queue-item img {
+  border: 1px solid var(--pink);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* 12. PREMIUM QUALITY SELECT */
+
+.praful-quality-box {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.10),
+    rgba(255,255,255,.02)
+  );
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 15px rgba(255,0,200,.2);
+}
+
+/* 13. STATUS GLOW */
+
+#status {
+  border-left: 4px solid var(--accent);
+  animation: statusGlow 3s ease-in-out infinite;
+}
+
+@keyframes statusGlow {
+  0%,100% { box-shadow: 0 0 5px var(--accent); }
+  50% { box-shadow: 0 0 18px var(--pink); }
+}
+
+/* 14. PREMIUM FOOTER */
+
+footer {
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.09),
+    rgba(255,255,255,.02)
+  );
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,.15);
+}
+
+/* 15. PREMIUM SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--accent),
+    var(--pink),
+    #8b00ff
+  );
+  border-radius: 20px;
+  box-shadow: 0 0 12px var(--accent);
+}
+
+/* 16. PREMIUM INPUT FOCUS */
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--pink);
+  box-shadow: 0 0 15px var(--accent);
+}
+
+/* 17. MOBILE OPTIMIZATION */
+
+@media(max-width:700px) {
+  header,
+  .library-section,
+  .player-section {
+    backdrop-filter: blur(10px);
+  }
+
+  .video-card:hover {
+    transform: translateY(-3px);
+  }
+
+  button:hover {
+    transform: none;
+  }
+
+  .queue-item:hover {
+    transform: none;
+  }
+}
+
+/* 18. ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

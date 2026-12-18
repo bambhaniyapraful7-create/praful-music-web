@@ -1571,3 +1571,247 @@ select:focus {
     transition: none !important;
   }
 }
+
+
+/* =====================================================
+   PRAFUL MUSIC — ULTRA PREMIUM BODY V5
+   ONLY CSS | 3D | GLASS | NEON | ANIMATED
+===================================================== */
+
+/* PREMIUM BODY */
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  background: #080510;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 10% 5%,
+      rgba(255,0,130,.17),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 90% 15%,
+      rgba(0,200,255,.15),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 50% 90%,
+      rgba(130,0,255,.18),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #090411,
+      var(--bg),
+      #10051b
+    );
+
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ANIMATED RAINBOW LIGHT */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -60%;
+  z-index: -2;
+  pointer-events: none;
+
+  background: conic-gradient(
+    from 0deg,
+    #ff005d,
+    #ff9900,
+    #ffee00,
+    #00e676,
+    #00c8ff,
+    #8b00ff,
+    #ff005d
+  );
+
+  filter: blur(130px);
+  opacity: .12;
+  animation: premiumBodyRotate 35s linear infinite;
+}
+
+@keyframes premiumBodyRotate {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1.1); }
+}
+
+/* FLOATING NEON LIGHTS */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(255,0,200,.15),
+      transparent 27%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(0,220,255,.13),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 50% 85%,
+      rgba(140,0,255,.15),
+      transparent 35%
+    );
+
+  animation: bodyFloatingLights 10s ease-in-out infinite alternate;
+}
+
+@keyframes bodyFloatingLights {
+  0% {
+    transform: translate3d(-10px,10px,0) scale(1);
+  }
+  100% {
+    transform: translate3d(10px,-15px,0) scale(1.08);
+  }
+}
+
+/* PREMIUM GLASS CONTAINERS */
+
+header,
+.player-section,
+.library-section,
+footer {
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.085),
+    rgba(255,255,255,.018)
+  );
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  border: 1px solid rgba(255,255,255,.14);
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+/* PREMIUM 3D DEPTH */
+
+header,
+.player-section,
+.library-section {
+  transform-style: preserve-3d;
+  transition:
+    box-shadow .4s ease,
+    border-color .4s ease;
+}
+
+header:hover,
+.player-section:hover,
+.library-section:hover {
+  border-color: var(--accent);
+
+  box-shadow:
+    0 20px 50px rgba(0,0,0,.45),
+    0 0 20px var(--accent),
+    0 0 35px rgba(255,0,200,.15);
+}
+
+/* PREMIUM PAGE SPACING */
+
+main {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 20px;
+}
+
+/* PREMIUM TEXT */
+
+body,
+p,
+label,
+span {
+  text-rendering: optimizeLegibility;
+}
+
+/* SMOOTH SELECTION */
+
+::selection {
+  color: white;
+  background: var(--accent);
+  text-shadow: 0 0 10px white;
+}
+
+/* PREMIUM SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080510;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--accent),
+    var(--pink),
+    #8b00ff
+  );
+  border-radius: 20px;
+  box-shadow: 0 0 12px var(--accent);
+}
+
+/* MOBILE BODY */
+
+@media(max-width:700px) {
+  body {
+    padding: 9px;
+    background-attachment: scroll;
+  }
+
+  body::before {
+    filter: blur(90px);
+    opacity: .09;
+  }
+
+  header,
+  .player-section,
+  .library-section,
+  footer {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* PERFORMANCE AND ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+  body::before,
+  body::after {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

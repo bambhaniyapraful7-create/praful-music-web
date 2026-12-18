@@ -2148,3 +2148,111 @@ select:focus {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ==========================================
+   PRAFUL MUSIC — FIRE NAME ANIMATION
+   ONLY CSS
+========================================== */
+
+header h1 {
+  position: relative;
+  display: inline-block;
+
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #ffff00 15%,
+    #ffae00 35%,
+    #ff4500 55%,
+    #ff0055 75%,
+    #ff00dd 100%
+  );
+
+  background-size: 100% 300%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter:
+    drop-shadow(0 0 4px #ffea00)
+    drop-shadow(0 0 10px #ff6500)
+    drop-shadow(0 0 20px #ff2400)
+    drop-shadow(0 0 35px #ff0055);
+
+  animation:
+    fireNameColor 3s ease-in-out infinite,
+    fireNameMotion 2s ease-in-out infinite,
+    fireNameGlow 1.5s ease-in-out infinite alternate;
+}
+
+/* FIRE COLOR MOVEMENT */
+
+@keyframes fireNameColor {
+  0% { background-position: 50% 0%; }
+  50% { background-position: 50% 100%; }
+  100% { background-position: 50% 0%; }
+}
+
+/* FLOATING NAME */
+
+@keyframes fireNameMotion {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.025); }
+}
+
+/* BURNING GLOW */
+
+@keyframes fireNameGlow {
+  0% {
+    filter:
+      drop-shadow(0 0 5px #ffff00)
+      drop-shadow(0 0 12px #ff6500)
+      drop-shadow(0 0 20px #ff0000);
+  }
+
+  100% {
+    filter:
+      drop-shadow(0 0 10px #ffff00)
+      drop-shadow(0 0 22px #ff4500)
+      drop-shadow(0 0 38px #ff0055)
+      drop-shadow(0 0 50px #ff00dd);
+  }
+}
+
+/* HEADER FIRE ATMOSPHERE */
+
+header {
+  box-shadow:
+    0 0 15px rgba(255,70,0,.25),
+    0 0 30px rgba(255,0,80,.2),
+    0 0 50px rgba(255,100,0,.12);
+}
+
+/* FIRE THEME HOVER */
+
+header:hover h1 {
+  filter:
+    drop-shadow(0 0 10px #ffff00)
+    drop-shadow(0 0 25px #ff4500)
+    drop-shadow(0 0 45px #ff0000);
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+  header h1 {
+    letter-spacing: 1px;
+    filter:
+      drop-shadow(0 0 5px #ff6500)
+      drop-shadow(0 0 15px #ff0055);
+  }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce) {
+  header h1 {
+    animation: none;
+  }
+}
